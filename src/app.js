@@ -100,7 +100,7 @@ export function renderApp(root) {
   const b = base()
 
   root.innerHTML = `
-    <a class="live-bar" href="#visit">
+    <a class="live-bar" href="#plan">
       Join us this Sunday
       <span>Family Worship · 11:00 am · 76–78 Foxberry Road, Brockley</span>
     </a>
@@ -120,9 +120,10 @@ export function renderApp(root) {
         <nav class="nav" data-nav>
           <a href="#top">Home</a>
           <a href="#about">About</a>
+          <a href="#plan">I’m New</a>
           <a href="#happenings">Events</a>
           <a href="#start">Ministries</a>
-          <a class="nav-cta" href="#visit">Visit</a>
+          <a class="nav-cta" href="#plan">Plan a visit</a>
         </nav>
       </div>
     </header>
@@ -137,9 +138,10 @@ export function renderApp(root) {
               hear the Word, and walk together in the love of Christ.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-solid" href="#visit">join us this sunday <span class="arrow">→</span></a>
-              <a class="btn" href="#about">about elim <span class="arrow">→</span></a>
+              <a class="btn btn-solid btn-lg" href="#plan">plan your visit <span class="arrow">→</span></a>
+              <a class="btn btn-lg" href="#times">service times <span class="arrow">→</span></a>
             </div>
+            <p class="hero-meta">Sundays 11:00 am · 76–78 Foxberry Road, Brockley SE4 2SH</p>
           </div>
           <div class="hero-slider reveal">
             <div class="swiper" data-hero-swiper>
@@ -162,17 +164,67 @@ export function renderApp(root) {
         </div>
       </section>
 
+      <section class="intro-strip" id="about">
+        <div class="wrap reveal">
+          <h2>A family church in the heart of Brockley</h2>
+          <p>
+            From many nations, one body in Christ. We gather to worship, search the Scriptures, pray, and refresh weary souls
+            in the house of God.
+          </p>
+        </div>
+      </section>
+
+      <section class="times-section" id="times">
+        <div class="wrap">
+          <div class="times-head reveal">
+            <h2>When we meet</h2>
+            <p>Clear times so you can plan your first Sunday with confidence.</p>
+          </div>
+          <div class="times-strip">
+            <div class="time-chip reveal"><strong>Sunday</strong><span>Search the Scriptures 9:50 am</span></div>
+            <div class="time-chip reveal d1"><strong>Sunday</strong><span>Family Worship 11:00 am</span></div>
+            <div class="time-chip reveal d2"><strong>Wednesday</strong><span>Mid-Week Service 7:00 pm</span></div>
+            <div class="time-chip reveal d3"><strong>Friday</strong><span>Academy Class (Zoom) 7:00 pm</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plan-section" id="plan">
+        <div class="wrap plan-grid">
+          <div class="plan-copy reveal">
+            <h2>Plan your visit</h2>
+            <p>
+              Come as you are. Services last about 90 minutes, with lively praise, the Word of God, and warm fellowship.
+              Kingdom Kids serve during the main service, and there’s always someone ready to welcome you at the door.
+            </p>
+            <ul class="plan-ways">
+              <li><strong>What to wear</strong> — come comfortable; we’re a family church.</li>
+              <li><strong>Parking &amp; train</strong> — a few minutes’ walk from Brockley station.</li>
+              <li><strong>Kids</strong> — Kingdom Kids during Family Worship.</li>
+              <li><strong>First time?</strong> — tell an usher; we’d love to meet you.</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#visit">get directions <span class="arrow">→</span></a>
+              <a class="btn" href="#visit">let us know you’re coming <span class="arrow">→</span></a>
+            </div>
+          </div>
+          <div class="plan-photo reveal d1">
+            <img src="${b}assets/welcome-slide.jpg" alt="Welcome to Elim Brockley" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
       <div class="wave-top" aria-hidden="true">
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
           <path fill="#007fa7" d="M0,40 C240,70 480,0 720,30 C960,60 1200,10 1440,35 L1440,70 L0,70 Z"></path>
         </svg>
       </div>
 
-      <section class="service-section" id="about">
+      <section class="service-section">
         <div class="wrap">
           <div class="service-head reveal">
             <div>
-              <h2>Visit Elim Brockley</h2>
+              <h2>Life at Elim Brockley</h2>
               <p>
                 You’re welcome in the house of God. Come as you are — there’s a seat for you, and a family ready to greet you.
               </p>
@@ -190,7 +242,7 @@ export function renderApp(root) {
             </div>
           </div>
           <div style="margin-top:1.5rem">
-            <a class="btn btn-light" href="#visit">find us on foxberry road <span class="arrow">→</span></a>
+            <a class="btn btn-light" href="#plan">plan your visit <span class="arrow">→</span></a>
           </div>
         </div>
       </section>
@@ -210,12 +262,12 @@ export function renderApp(root) {
                 Mid-week meetings, prayer, Bible study and Sunday celebration — stay connected with the family.
               </p>
             </div>
-            <div style="display:flex;gap:.5rem;align-items:center">
-              <div class="carousel-nav" style="color:var(--cyan-deep)">
-                <button type="button" data-event-prev aria-label="Previous" style="border-color:var(--cyan);color:var(--cyan-deep)">‹</button>
-                <button type="button" data-event-next aria-label="Next" style="border-color:var(--cyan);color:var(--cyan-deep)">›</button>
+            <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+              <div class="carousel-nav is-light">
+                <button type="button" data-event-prev aria-label="Previous">‹</button>
+                <button type="button" data-event-next aria-label="Next">›</button>
               </div>
-              <a class="btn" href="#visit">view all events <span class="arrow">→</span></a>
+              <a class="btn" href="#plan">plan your visit <span class="arrow">→</span></a>
             </div>
           </div>
           <div class="card-carousel reveal">
@@ -343,7 +395,7 @@ export function renderApp(root) {
         </div>
         <div>
           <h4>About</h4>
-          <a href="#about">Visit</a>
+          <a href="#plan">Plan a visit</a>
           <a href="#ministries">Ministries</a>
           <a href="#happenings">Events</a>
         </div>
@@ -373,12 +425,20 @@ export function renderApp(root) {
 function bind(root) {
   const toggle = root.querySelector('[data-nav-toggle]')
   const nav = root.querySelector('[data-nav]')
+  const header = root.querySelector('.site-header')
   toggle?.addEventListener('click', () => {
     nav.classList.toggle('open')
   })
   nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')))
 
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 12)
+  }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
   const heroSwiper = new Swiper(root.querySelector('[data-hero-swiper]'), {
+    modules: [Navigation, Pagination, Autoplay],
     loop: true,
     speed: 550,
     autoplay: { delay: 3500, disableOnInteraction: false },
@@ -390,6 +450,7 @@ function bind(root) {
   })
 
   const serviceSwiper = new Swiper(root.querySelector('[data-service-swiper]'), {
+    modules: [Navigation],
     loop: true,
     speed: 400,
     spaceBetween: 16,
@@ -404,6 +465,7 @@ function bind(root) {
   root.querySelector('[data-service-next]')?.addEventListener('click', () => serviceSwiper.slideNext())
 
   const eventSwiper = new Swiper(root.querySelector('[data-event-swiper]'), {
+    modules: [Navigation],
     loop: true,
     speed: 400,
     spaceBetween: 16,
@@ -417,7 +479,6 @@ function bind(root) {
   root.querySelector('[data-event-prev]')?.addEventListener('click', () => eventSwiper.slidePrev())
   root.querySelector('[data-event-next]')?.addEventListener('click', () => eventSwiper.slideNext())
 
-  // keep reference so bundlers don't tree-shake unused
   void heroSwiper
 
   const io = new IntersectionObserver(
