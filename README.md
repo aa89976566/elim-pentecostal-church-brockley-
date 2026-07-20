@@ -1,8 +1,8 @@
 # Elim Brockley Website
 
-Church website for **Elim Pentecostal Church Brockley**, restyled to match the visual system of [Friendship-West Baptist Church](https://www.friendshipwest.org/) (colors, typography, section layout, ticker, countdown band, fade-in motion, calendar + worship split, Get Involved, Motto/Mission/Vision, Locate Us).
+Restyled after [Calvary Chapel Fort Lauderdale](https://calvaryftl.org): cyan system, Poppins, live top bar, split hero + image carousel, wave dividers, Swiper card carousels, lowercase arrow CTAs, dark footer.
 
-Content drawn from public archives of elimbrockley.org.uk, Google Maps listings, Geograph building history notes, and Elim UK charity context.
+Content for Elim Pentecostal Church Brockley (UK African Pentecostal voice) from public archives and listings.
 
 ## Develop
 
@@ -11,11 +11,8 @@ npm install
 npm run dev
 ```
 
-## Build / Pages
+## Pages
 
-```bash
-npm run build
-# static output also copied to docs/ for GitHub Pages
-```
+Built files are copied to `docs/` for GitHub Pages.
 
 Live: https://aa89976566.github.io/elim-pentecostal-church-brockley-/
