@@ -1,509 +1,415 @@
+const base = () => import.meta.env.BASE_URL
+
 const events = [
-  { day: '20', month: 'Jul', title: 'Family Worship Service', meta: '76–78 Foxberry Road · 11:00am' },
-  { day: '22', month: 'Jul', title: 'Mid-Week Service', meta: 'Sanctuary · 7:00pm' },
-  { day: '24', month: 'Jul', title: 'Academy / Bible Study', meta: 'Zoom · 7:00pm · ID 4539452193' },
-  { day: '25', month: 'Jul', title: 'Morning Prayer & Choir', meta: 'Prayer 9:00am · Choir 10:00am' },
-  { day: '27', month: 'Jul', title: 'Search the Scriptures', meta: 'Sunday Believers Class · 9:50am' },
+  { day: '20', month: 'Jul', title: 'Family Worship Service', place: '76–78 Foxberry Road, Brockley', time: '11:00 am' },
+  { day: '22', month: 'Jul', title: 'Mid-Week Service', place: 'Main Sanctuary', time: '7:00 pm' },
+  { day: '24', month: 'Jul', title: 'Academy Class (Bible Study)', place: 'Zoom — ID 4539452193', time: '7:00 pm' },
+  { day: '25', month: 'Jul', title: 'Morning Prayer', place: 'Church hall', time: '9:00 am' },
+  { day: '25', month: 'Jul', title: 'Choir Practice', place: 'Main Sanctuary', time: '10:00 am' },
 ]
 
-const messages = [
-  {
-    title: 'A Place of Refreshing',
-    verse: 'Matthew 11:28',
-    author: 'Pastor Emmanuel Nelson',
-    image: `${import.meta.env.BASE_URL}assets/welcome-slide.jpg`,
-  },
-  {
-    title: 'Follow the Truth',
-    verse: 'John 8:32',
-    author: 'Pastor Emmanuel Nelson',
-    image: `${import.meta.env.BASE_URL}assets/sunday-service.jpg`,
-  },
-  {
-    title: 'Freedom Living',
-    verse: 'Galatians 5:1',
-    author: 'Elim Brockley',
-    image: `${import.meta.env.BASE_URL}assets/worship.jpg`,
-  },
-]
-
-const ministriesConnect = [
-  'Praise Team',
-  'Kingdom Kids',
-  'Serious 4 GOD (Youth)',
-  'Women of Substance',
-  'Men of Valor',
-  'Caring Ministry',
-  'Counselling',
-  'Be Encouraged',
-]
-
-const ministriesServe = [
-  'Community outreach',
-  'Prayer & intercession',
-  'Evangelism days',
-  'Lewisham community events',
-  'Pastoral care & visitation',
-  'Safeguarding & wellbeing',
-]
-
-const ministriesBelong = [
-  'Believers Class',
-  'Academy Bible Study',
-  'Family Worship',
-  'Mid-week School of the Spirit',
-  'Saturday prayer breakfast',
-  'Welcome for newcomers',
-]
-
-const team = [
-  { name: 'Raphael', role: 'Worship Leader' },
-  { name: 'Vernon', role: 'Youth Leader' },
-  { name: 'Charlotte Mensah Peterson', role: 'Women’s Leader' },
-  { name: 'Burnard', role: 'Prayer Leader' },
-  { name: 'Janice Knox-Goba', role: 'Safeguarding Lead (DSO)' },
-  { name: 'David', role: 'Technical Team Leader' },
-  { name: 'Dora', role: 'Finance' },
-  { name: 'Douglas', role: 'Head of Maintenance' },
-]
-
-function yearsSinceFounding() {
-  const founded = new Date('2001-01-01T00:00:00')
+function nextSundayEleven() {
   const now = new Date()
-  let years = now.getFullYear() - founded.getFullYear()
-  const m = now.getMonth() - founded.getMonth()
-  if (m < 0 || (m === 0 && now.getDate() < founded.getDate())) years -= 1
-  return Math.max(years, 0)
+  const target = new Date(now)
+  const day = now.getDay()
+  let add = (7 - day) % 7
+  if (add === 0) {
+    // if past 11:00 today Sunday, jump a week
+    if (now.getHours() > 11 || (now.getHours() === 11 && now.getMinutes() > 0)) add = 7
+  }
+  target.setDate(now.getDate() + add)
+  target.setHours(11, 0, 0, 0)
+  return target
+}
+
+function pad(n) {
+  return String(n).padStart(2, '0')
 }
 
 export function renderApp(root) {
-  const base = import.meta.env.BASE_URL
-  const years = yearsSinceFounding()
+  const b = base()
 
   root.innerHTML = `
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="navbar" data-nav>
+    <div class="navbar-2 w-nav" data-nav>
       <div class="navbar-inner">
-        <a class="brand" href="#top" aria-label="Elim Brockley home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">
-            <strong>Elim Brockley</strong>
-            <span>A Place Of Refreshing</span>
-          </span>
+        <a href="#top" class="w-nav-brand" aria-label="Elim Brockley home">
+          <span class="brand-circle" aria-hidden="true"></span>
+          <span class="brand-name">Elim Brockley<small>A Place Of Refreshing</small></span>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+        <button class="nav-toggle" type="button" aria-expanded="false" data-nav-toggle aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav-menu" id="nav-menu" data-menu>
-          <a href="#top" class="is-active">Home</a>
-          <a href="#worship">Worship</a>
-          <a href="#about">About</a>
-          <a href="#involved">Connect</a>
-          <a href="#events">Events</a>
-          <a href="#team">Team</a>
-          <a href="#visit">Visit</a>
+        <nav class="nav-menu-2" data-menu>
+          <a href="#top" class="nav-link-3 w--current">Home</a>
+          <a href="#about" class="nav-link-3">About</a>
+          <a href="#worship" class="nav-link-3">Worship</a>
+          <a href="#involved" class="nav-link-3">Connect</a>
+          <a href="#events" class="nav-link-3">Events</a>
+          <a href="#visit" class="nav-link-3">Visit</a>
         </nav>
       </div>
-    </header>
+    </div>
 
-    <main id="main">
-      <section class="hero-section" id="top">
-        <div class="hero-media" aria-hidden="true">
-          <img src="${base}assets/hero-alt.jpg" alt="" width="1600" height="1067" />
-          <div class="hero-overlay"></div>
-        </div>
-        <div class="hero-content reveal">
-          <div class="hero-kicker">Elim Pentecostal Church · Brockley</div>
-          <h1 class="heading-1 hero">Connecting people to Jesus and one another.</h1>
-          <p class="hero-lead">
-            A vibrant community with one desire: to experience God, enjoy people, communicate His Word,
-            equip His people, and celebrate the King and His kingdom.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#visit">Plan Your Visit</a>
-            <a class="button button-ghost" href="#worship">Service Times</a>
-          </div>
-        </div>
-      </section>
+    <div id="top" data-autoplay="true" class="hero-section w-background-video">
+      <video autoplay muted loop playsinline poster="${b}assets/hero-alt.jpg">
+        <source src="${b}assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
 
-      <section class="countdown-band">
-        <div class="shell">
-          <div class="title">Elim Brockley Since 2001</div>
-          <div class="countdown_wrapper" aria-label="Years of ministry">
-            <div>
-              <div class="countdown_number" data-count="${years}">0</div>
-              <div class="countdown_label">Years</div>
-            </div>
-            <div>
-              <div class="countdown_number">100+</div>
-              <div class="countdown_label">Family</div>
-            </div>
-            <div>
-              <div class="countdown_number">7</div>
-              <div class="countdown_label">Weekly</div>
-            </div>
-            <div>
-              <div class="countdown_number">SE4</div>
-              <div class="countdown_label">Brockley</div>
-            </div>
-          </div>
-          <div style="text-align:center">
-            <a class="button button-gold" href="#about">Our History</a>
-          </div>
+    <section class="section-197">
+      <div class="w-container container-92">
+        <h1 class="heading-219">Come and Be Refreshed in God’s Presence</h1>
+        <div class="countdown_wrapper" data-countdown aria-label="Countdown to next Sunday service">
+          <div><div class="countdown_number" data-days>00</div><div class="countdown_label">Days</div></div>
+          <div><div class="countdown_number" data-hours>00</div><div class="countdown_label">Hours</div></div>
+          <div><div class="countdown_number" data-minutes>00</div><div class="countdown_label">Minutes</div></div>
+          <div><div class="countdown_number" data-seconds>00</div><div class="countdown_label">Seconds</div></div>
         </div>
-      </section>
+        <a class="anniversary-button" href="#visit">Join Us This Sunday</a>
+      </div>
+    </section>
 
-      <div class="ticker-wrap" aria-hidden="true">
-        <div class="ticker-tape">
+    <section class="section-178" aria-label="Church highlights">
+      <div class="ticker-tape">
+        <div class="logo-block">
           ${Array(2)
             .fill(
-              [
-                '<div class="ticker-item"><span>#ElimBrockley</span> A Place Of Refreshing</div>',
-                '<div class="ticker-item"><span>Sunday</span> Family Worship 11:00am</div>',
-                '<div class="ticker-item"><span>Wednesday</span> Mid-week Service 7:00pm</div>',
-                '<div class="ticker-item"><span>Friday</span> Academy Class on Zoom</div>',
-                '<div class="ticker-item"><span>Motto</span> Don’t follow your feelings — follow the truth</div>',
-              ].join(''),
+              `
+            <span class="ticker-pill"><em>Elim Brockley</em> A Place Of Refreshing</span>
+            <span class="ticker-pill"><em>Sunday</em> Family Worship 11am</span>
+            <span class="ticker-pill"><em>Wednesday</em> Mid-Week Service 7pm</span>
+            <span class="ticker-pill"><em>Friday</em> Academy Class on Zoom</span>
+            <span class="ticker-pill"><em>Welcome</em> All nations · One family in Christ</span>
+          `,
             )
             .join('')}
         </div>
       </div>
+    </section>
 
-      <section class="split-section" id="events">
-        <div class="shell">
-          <div class="flex-wrapper">
-            <aside class="upcoming-events reveal">
-              <div class="simple-header"><div class="title">Calendar</div></div>
-              ${events
-                .map(
-                  (e) => `
-                <div class="upcoming-event-item">
-                  <div class="upcoming-event-date">
-                    <div class="day large">${e.day}</div>
-                    <div class="month">${e.month}</div>
-                  </div>
-                  <div class="upcoming-event-text">
-                    <a class="title-link" href="#visit">${e.title}</a>
-                    <p class="paragraph small">${e.meta}</p>
-                  </div>
+    <div id="intro" class="content-section">
+      <div class="content-wrapper w-container">
+        <div class="flex-wrapper mobile">
+          <div class="_32-percent-column upcoming-events" id="events" data-fade>
+            <div class="simple-header"><div class="title">Calendar</div></div>
+            ${events
+              .map(
+                (e) => `
+              <div class="upcoming-event-item last">
+                <div class="upcoming-event-date">
+                  <div class="day large">${e.day}</div>
+                  <div class="month">${e.month}</div>
                 </div>
-              `,
-                )
-                .join('')}
-            </aside>
-
-            <div class="about-us-preview reveal" id="worship">
-              <img src="${base}assets/sunday-service.jpg" alt="Elim Brockley Sunday gathering" width="920" height="340" />
-              <div class="about-us-preview-box">
-                <div class="simple-header"><div class="title">Worship Information</div></div>
-                <div class="side-padding">
-                  <p class="paragraph-2">
-                    <strong>Sundays:</strong><br />
-                    &nbsp;&nbsp;Search the Scriptures — 9:50am<br />
-                    &nbsp;&nbsp;Family Worship Service — 11:00am<br /><br />
-                    <strong>Wednesdays:</strong><br />
-                    &nbsp;&nbsp;Mid-week Service — 7:00pm<br /><br />
-                    <strong>Fridays:</strong><br />
-                    &nbsp;&nbsp;Academy Class (Zoom) — 7:00pm<br /><br />
-                    <strong>Saturdays:</strong><br />
-                    &nbsp;&nbsp;Prayer — 9:00am · Choir — 10:00am<br /><br />
-                    <strong>Main Sanctuary:</strong><br />
-                    76–78 Foxberry Road<br />
-                    London SE4 2SH
-                  </p>
-                  <div class="preview-actions">
-                    <a class="button" href="#visit">Locate Us</a>
-                    <a class="button button-boxed" href="https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6" target="_blank" rel="noreferrer">Open Maps</a>
-                  </div>
+                <div class="upcoming-event-text">
+                  <a href="#visit" class="title-link">${e.title}</a>
+                  <p class="paragraph small">${e.place}</p>
+                  <p class="paragraph small">${e.time}</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="watch-section">
-        <div class="shell">
-          <h2 class="heading-21">#ElimBrockley</h2>
-          <p style="text-align:center;max-width:38rem;margin:0 auto">
-            Latest themes from the pulpit and community life — come ready to worship, learn, and be refreshed.
-          </p>
-          <div class="watch-grid">
-            ${messages
-              .map(
-                (m) => `
-              <article class="blog-previews reveal">
-                <img class="blog-preview-image" src="${m.image}" alt="" width="920" height="340" />
-                <div class="blog-preview-text">
-                  <div class="serie-title-box">${m.title}</div>
-                  <div class="author-details">${m.verse}</div>
-                  <div class="author-details">${m.author}</div>
-                </div>
-              </article>
             `,
               )
               .join('')}
+            <a href="#visit" class="button-9">Calendar</a>
           </div>
-        </div>
-      </section>
 
-      <section class="involved-section" id="involved">
-        <div class="involved-bg" aria-hidden="true">
-          <img src="${base}assets/community.jpg" alt="" width="1000" height="667" />
-        </div>
-        <div class="shell">
-          <h2 class="heading-192">GET INVOLVED</h2>
-          <p>
-            From praise and youth to caring ministry and prayer — there is a place for you to grow,
-            serve, and belong in the Elim Brockley family.
-          </p>
-          <div class="involved-actions">
-            <a class="button" href="#ministries">Ministries</a>
-            <a class="button button-gold" href="#visit">Join Us!</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="intro-features">
-        <div class="shell">
-          <div class="intro-feature-row">
-            <div class="intro-feature-item" data-feature>
-              <div class="feature-icon">M</div>
-              <div class="title">Our Motto</div>
-              <p>“Don’t follow your feelings — follow the truth.”<br />— Pastor Emmanuel Nelson</p>
-            </div>
-            <div class="intro-feature-item" data-feature>
-              <div class="feature-icon">V</div>
-              <div class="title">Our Vision</div>
-              <p>To experience complete freedom through building a relationship with Jesus Christ.</p>
-            </div>
-            <div class="intro-feature-item" data-feature>
-              <div class="feature-icon">S</div>
-              <div class="title">Our Mission</div>
-              <p>To enable freedom living to be apparent in the life of Christian believers daily.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="cards-section" id="ministries">
-        <div class="shell">
-          <h2 class="heading-92">What We Do</h2>
-          <p style="text-align:center;max-width:40rem;margin:0 auto">
-            Elim Brockley welcomes people from all walks of life. We are committed to a relationship with God
-            through faith in Jesus Christ — expressed in worship, witness, and a Christian lifestyle.
-          </p>
-          <div class="cards-grid">
-            <article class="card-block reveal">
-              <h3>Connecting People to Jesus</h3>
-              <ul>${ministriesConnect.map((i) => `<li>${i}</li>`).join('')}</ul>
-            </article>
-            <article class="card-block reveal">
-              <h3>Serving the Community</h3>
-              <ul>${ministriesServe.map((i) => `<li>${i}</li>`).join('')}</ul>
-            </article>
-            <article class="card-block reveal">
-              <h3>Creating Belonging</h3>
-              <ul>${ministriesBelong.map((i) => `<li>${i}</li>`).join('')}</ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="history-section" id="about">
-        <div class="shell history-layout">
-          <div class="history-copy reveal">
-            <div class="title">Our History</div>
-            <p>
-              Elim Brockley is a member of the Elim Pentecostal Churches. Founded in <strong>2001</strong>
-              through the initiative and apostolic oversight of Pastor Sam Larbie, the church began under the
-              leadership of <strong>Reverend Emmanuel Nelson</strong> and his wife <strong>Christine</strong>,
-              with the support of five other leaders.
-            </p>
-            <p>
-              Our inaugural service was held in a small upper-room venue on Havelock Lane in Forest Hill.
-              The church grew from under 10 members to about 40 in the first three years. With the help of our
-              mother church in Camberwell — and after a season with our sister church Elim Catford — God led us
-              to purchase our building on Foxberry Road, Brockley.
-            </p>
-            <p>
-              The brick sanctuary at 76–78 Foxberry Road was originally built in 1893 as St George’s Anglican Church
-              and was acquired by Elim around 2003 — a lasting “place of refreshing” for South East London.
-            </p>
-          </div>
-          <img class="reveal" src="${base}assets/welcome-slide.jpg" alt="Welcome to Elim Brockley archive banner" width="920" height="340" />
-        </div>
-      </section>
-
-      <section class="team-section" id="team">
-        <div class="shell">
-          <h2 class="heading-21">Our Team</h2>
-          <div class="pastor-box reveal">
-            <div class="role">Senior Pastor</div>
-            <h3>Pastor Emmanuel Nelson</h3>
-            <p>
-              Pastor Emmanuel Nelson leads Elim Brockley with his wife Christine. Together they have shepherded
-              this congregation since its founding — calling people to truth, freedom in Christ, and warm family worship.
-            </p>
-          </div>
-          <div class="team-grid">
-            ${team
-              .map(
-                (m) => `
-              <article class="team-member reveal">
-                <h4>${m.name}</h4>
-                <p>${m.role}</p>
-              </article>
-            `,
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
-
-      <section class="section-15">
-        <div class="shell">
-          <h2 class="heading-21">Stay Connected!</h2>
-          <p>
-            For updates on worship experiences, mid-week meetings, and community moments, visit us on Foxberry Road
-            or call the church office (Mon–Fri, 9:00am–3:00pm).
-          </p>
-          <div class="social-row">
-            <a class="social-chip" href="https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6" target="_blank" rel="noreferrer">Google Maps</a>
-            <a class="social-chip" href="https://www.elim.org.uk/" target="_blank" rel="noreferrer">Elim UK</a>
-            <a class="social-chip" href="tel:+447894525685">Call 07894 525685</a>
-            <a class="social-chip" href="#visit">Contact Form</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="locate-section" id="visit">
-        <div class="shell locate-layout">
-          <div class="bottom-box reveal">
-            <div class="title-box"><div class="title">Locate Us</div></div>
-            <div class="locate-body">
-              <p>We are waiting to welcome you</p>
-              <div class="locate-us-item">
-                <div class="locate-icon" aria-hidden="true"></div>
-                <div>
-                  <div class="mini-title">Address</div>
-                  <p>76–78 Foxberry Road, London SE4 2SH, United Kingdom</p>
-                </div>
+          <div class="_32-percent-column about-us" id="worship" data-fade>
+            <img class="image-4" src="${b}assets/sunday-service.jpg" alt="Sunday gathering at Elim Brockley" width="920" height="340" />
+            <div class="about-us-preview-box">
+              <div class="simple-header"><div class="title">Worship Information</div></div>
+              <div class="side-padding">
+                <p class="paragraph-2">
+                  Sundays:<br />
+                  &nbsp;&nbsp;Search the Scriptures — 9:50 am<br />
+                  &nbsp;&nbsp;Family Worship Service — 11:00 am<br /><br />
+                  Wednesdays:<br />
+                  &nbsp;&nbsp;Mid-Week Service — 7:00 pm<br /><br />
+                  Fridays:<br />
+                  &nbsp;&nbsp;Academy Class (Zoom) — 7:00 pm<br /><br />
+                  Saturdays:<br />
+                  &nbsp;&nbsp;Prayer — 9:00 am · Choir — 10:00 am<br /><br />
+                  Main Sanctuary:<br />
+                  76–78 Foxberry Road<br />
+                  Brockley, London SE4 2SH
+                </p>
+                <a href="#visit" class="button-11">Find Us</a>
+                <a href="https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6" class="button-11" target="_blank" rel="noreferrer">Directions</a>
               </div>
-              <div class="locate-us-item">
-                <div class="locate-icon" aria-hidden="true"></div>
-                <div>
-                  <div class="mini-title">Phone</div>
-                  <p><a href="tel:+447894525685">07894 525685</a> · <a href="tel:+447764984907">07764 984907</a></p>
-                </div>
-              </div>
-              <div class="locate-us-item">
-                <div class="locate-icon" aria-hidden="true"></div>
-                <div>
-                  <div class="mini-title">Nearest Station</div>
-                  <p>Brockley station — a few minutes’ walk</p>
-                </div>
-              </div>
-              <div class="map-frame">
-                <iframe
-                  title="Elim Pentecostal Church Brockley map"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=Elim%20Pentecostal%20Church%20Brockley%2C%2076-78%20Foxberry%20Rd%2C%20London%20SE4%202SH&z=16&output=embed"
-                ></iframe>
+              <div class="div-block-2">
+                <div class="text-block-15">Early Morning Prayer:<br />Tuesday–Friday · 6:00–7:00 am</div>
+                <a href="tel:+447894525685" class="button-12">Call the Church</a>
               </div>
             </div>
           </div>
 
-          <div class="contact-form-box reveal">
-            <div class="title-box"><div class="title">Contact Form</div></div>
-            <form data-contact-form>
-              <p>Get in touch with us, send us your message.</p>
-              <label>Name<input class="w-input" name="name" type="text" autocomplete="name" required /></label>
-              <label>Email Address<input class="w-input" name="email" type="email" autocomplete="email" required /></label>
-              <label>Phone<input class="w-input" name="phone" type="tel" autocomplete="tel" /></label>
-              <label>Message<textarea class="w-input" name="message" rows="4" required></textarea></label>
-              <button class="button" type="submit">Send Message</button>
-              <p class="form-status" data-form-status hidden></p>
-            </form>
+          <div class="_32-percent-column about-us watch-col" data-fade>
+            <h1 class="title">#ElimBrockley</h1>
+            <div class="watch-card">
+              <img src="${b}assets/welcome-slide.jpg" alt="" width="920" height="340" />
+              <div class="watch-card-body">
+                <h5 class="heading-197">A Place Of Refreshing</h5>
+                <div class="text-block-132">Matthew 11:28</div>
+                <div class="text-block-133">Pastor Emmanuel Nelson</div>
+              </div>
+            </div>
+            <div class="watch-card">
+              <img src="${b}assets/worship.jpg" alt="" width="1200" height="800" />
+              <div class="watch-card-body">
+                <h4 class="heading-187">Follow the Truth</h4>
+                <div class="text-block-125">“Don’t follow your feelings — follow the truth.”</div>
+                <div class="text-block-126">Word for the week</div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
 
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <div>
-          <strong>Elim Pentecostal Church Brockley</strong>
-          <p>Part of the Elim Foursquare Gospel Alliance · Charity 251549 (England &amp; Wales) · SC037754 (Scotland)</p>
-          <a class="footer-link" href="#worship">Worship</a>
-          <a class="footer-link" href="#about">History</a>
-          <a class="footer-link" href="#ministries">Ministries</a>
-          <a class="footer-link" href="#visit">Visit</a>
-          <a class="footer-link" href="https://www.elim.org.uk/" target="_blank" rel="noreferrer">Elim.org.uk</a>
+    <div class="involved-wrap" id="involved">
+      <div class="w-container">
+        <h1 class="heading-192">Get Involved</h1>
+        <a href="#ministries" class="button-68">Ministries</a>
+        <a href="#visit" class="button-74">Join Us!</a>
+        <img class="image-86" src="${b}assets/community.jpg" alt="Church family fellowship" width="1000" height="667" />
+        <h2 class="heading-110 title">Pastoral Care</h2>
+        <p class="paragraph-79">
+          Are you grieving? Going through a hard season? Need prayer for your family, your health, or your next step with the Lord?
+          Our pastoral care team is here for you. Please ring us — we will walk with you.
+        </p>
+        <a class="link-16" href="tel:+447894525685">07894 525685</a>
+      </div>
+    </div>
+
+    <div class="section-106">
+      <div class="text-block-104">
+        First time with us? You’re welcome in the house of God. Come as you are — stay for fellowship after service.
+      </div>
+      <a href="#visit" class="button-49">Plan Your Visit</a>
+    </div>
+
+    <div class="content-section short" id="about">
+      <div class="content-wrapper w-container">
+        <div class="flex-wrapper">
+          <div class="intro-feature-item" data-fade>
+            <div class="feature-badge">M</div>
+            <div class="title">Our Motto</div>
+            <p class="paragraph-173">Don’t follow your feelings —<br />follow the truth.</p>
+          </div>
+          <div class="intro-feature-item-2" data-fade>
+            <div class="feature-badge">V</div>
+            <div class="title">Our Vision</div>
+            <p class="paragraph-171">To experience complete freedom through a living relationship with Jesus Christ.</p>
+          </div>
+          <div class="intro-feature-item-3" data-fade>
+            <div class="feature-badge">S</div>
+            <div class="title">Our Mission</div>
+            <p class="paragraph-172">To see freedom living show up daily in the lives of believers — at home, at work, and in Brockley.</p>
+          </div>
         </div>
-        <p class="footer-meta">© ${new Date().getFullYear()} Elim Brockley. A Place Of Refreshing.</p>
+      </div>
+    </div>
+
+    <section id="ministries" class="cards-section">
+      <div class="centered-container w-container">
+        <h2 class="heading-92">What We Do</h2>
+        <p class="paragraph-6">
+          Elim Brockley is a vibrant family of believers from many nations, with one desire: to experience God,
+          enjoy one another, hear the Word, and celebrate Jesus as King.
+        </p>
+        <div class="cards-grid-container">
+          <article class="card-item">
+            <div class="cards-image-mask"><img src="${b}assets/worship.jpg" alt="" /></div>
+            <h3>Praise &amp; Worship</h3>
+            <ul>
+              <li>Praise Team &amp; Choir</li>
+              <li>Family Worship on Sundays</li>
+              <li>Mid-Week School of the Spirit</li>
+              <li>Kingdom Kids</li>
+              <li>Serious 4 GOD Youth</li>
+            </ul>
+            <a class="button-boxed" href="#visit">Ministries</a>
+          </article>
+          <article class="card-item">
+            <div class="cards-image-mask"><img src="${b}assets/community.jpg" alt="" /></div>
+            <h3>Discipleship &amp; Care</h3>
+            <ul>
+              <li>Believers Class</li>
+              <li>Academy Bible Study</li>
+              <li>Women of Substance</li>
+              <li>Men of Valor</li>
+              <li>Caring Ministry &amp; Counselling</li>
+            </ul>
+            <a class="button-boxed" href="#involved">Join Us</a>
+          </article>
+          <article class="card-item">
+            <div class="cards-image-mask"><img src="${b}assets/welcome-slide.jpg" alt="" /></div>
+            <h3>Community &amp; Witness</h3>
+            <ul>
+              <li>Prayer &amp; intercession</li>
+              <li>Evangelism in Lewisham</li>
+              <li>Hospitality for newcomers</li>
+              <li>Safeguarding for all ages</li>
+              <li>Serving Brockley with love</li>
+            </ul>
+            <a class="button-boxed" href="#visit">Get Involved</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-15">
+      <div class="w-container">
+        <h1 class="heading-21">Stay Connected!</h1>
+        <p class="paragraph-15">
+          For updates on worship, mid-week meetings and church family news, give us a call or come and see us on Foxberry Road.
+          Office hours: Monday to Friday, 9:00 am – 3:00 pm.
+        </p>
+        <div class="social-row">
+          <a href="https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6" target="_blank" rel="noreferrer">Google Maps</a>
+          <a href="https://www.elim.org.uk/" target="_blank" rel="noreferrer">Elim UK</a>
+          <a href="tel:+447894525685">07894 525685</a>
+          <a href="tel:+447764984907">07764 984907</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="visit" class="contact-form">
+      <div class="w-container contact-grid">
+        <div class="locate-panel">
+          <div class="simple-header"><div class="title">Locate Us</div></div>
+          <div class="locate-body">
+            <p>We are waiting to welcome you</p>
+            <div class="locate-row">
+              <div class="locate-icon" aria-hidden="true"></div>
+              <div>
+                <div class="mini-title">Address</div>
+                <p>76–78 Foxberry Road, Brockley, London SE4 2SH</p>
+              </div>
+            </div>
+            <div class="locate-row">
+              <div class="locate-icon" aria-hidden="true"></div>
+              <div>
+                <div class="mini-title">Phone</div>
+                <p><a href="tel:+447894525685">07894 525685</a> · <a href="tel:+447764984907">07764 984907</a></p>
+              </div>
+            </div>
+            <div class="locate-row">
+              <div class="locate-icon" aria-hidden="true"></div>
+              <div>
+                <div class="mini-title">Train</div>
+                <p>A few minutes’ walk from Brockley station</p>
+              </div>
+            </div>
+            <div class="map-frame">
+              <iframe
+                title="Elim Brockley on Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Elim%20Pentecostal%20Church%20Brockley%2C%2076-78%20Foxberry%20Rd%2C%20London%20SE4%202SH&z=16&output=embed"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <div class="simple-header"><div class="title">Contact Form</div></div>
+          <form data-contact-form>
+            <p>Get in touch with us — send your message and we will respond as soon as we can.</p>
+            <label>Name</label>
+            <input class="w-input" name="name" required autocomplete="name" />
+            <label>Email Address</label>
+            <input class="w-input" name="email" type="email" required autocomplete="email" />
+            <label>Phone</label>
+            <input class="w-input" name="phone" type="tel" autocomplete="tel" />
+            <label>Message</label>
+            <textarea class="w-input" name="message" rows="4" required></textarea>
+            <button class="button-9" type="submit" style="margin: 8px 0 0">Send Message</button>
+            <p class="form-status" data-form-status hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-section">
+      <p>Elim Pentecostal Church Brockley — A Place Of Refreshing</p>
+    </div>
+    <footer class="footer-2">
+      <div class="w-container">
+        <a href="#worship">Worship</a>
+        <a href="#about">About</a>
+        <a href="#ministries">Ministries</a>
+        <a href="#visit">Visit</a>
+        <a href="https://www.elim.org.uk/" target="_blank" rel="noreferrer">Elim.org.uk</a>
+        <p class="copy">
+          Part of the Elim Foursquare Gospel Alliance · Charity 251549 (England &amp; Wales) · SC037754 (Scotland)<br />
+          © ${new Date().getFullYear()} Elim Brockley. All rights reserved.
+        </p>
       </div>
     </footer>
   `
 
-  bindInteractions(root)
+  bind(root)
 }
 
-function bindInteractions(root) {
+function bind(root) {
   const toggle = root.querySelector('[data-nav-toggle]')
   const menu = root.querySelector('[data-menu]')
   const form = root.querySelector('[data-contact-form]')
   const status = root.querySelector('[data-form-status]')
-  const counter = root.querySelector('[data-count]')
 
   toggle?.addEventListener('click', () => {
     const open = menu.classList.toggle('is-open')
     toggle.setAttribute('aria-expanded', String(open))
   })
-
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
+  menu?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
       menu.classList.remove('is-open')
-      toggle?.setAttribute('aria-expanded', 'false')
-      menu.querySelectorAll('a').forEach((a) => a.classList.remove('is-active'))
-      link.classList.add('is-active')
+      menu.querySelectorAll('a').forEach((x) => x.classList.remove('w--current'))
+      a.classList.add('w--current')
     })
   })
 
-  const observer = new IntersectionObserver(
+  // FW-style scroll fade (opacity 0 -> 1, slight rise)
+  const io = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in')
+          io.unobserve(e.target)
         }
       })
     },
-    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
   )
+  root.querySelectorAll('[data-fade]').forEach((el) => io.observe(el))
 
-  root.querySelectorAll('.reveal, [data-feature]').forEach((el) => observer.observe(el))
-
-  if (counter) {
-    const target = Number(counter.getAttribute('data-count') || '0')
-    let current = 0
-    const step = Math.max(1, Math.ceil(target / 40))
-    const tick = () => {
-      current = Math.min(target, current + step)
-      counter.textContent = String(current)
-      if (current < target) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
+  // Real countdown to next Sunday 11:00
+  const days = root.querySelector('[data-days]')
+  const hours = root.querySelector('[data-hours]')
+  const minutes = root.querySelector('[data-minutes]')
+  const seconds = root.querySelector('[data-seconds]')
+  const tick = () => {
+    const target = nextSundayEleven()
+    let diff = Math.max(0, target - Date.now())
+    const d = Math.floor(diff / 86400000)
+    diff -= d * 86400000
+    const h = Math.floor(diff / 3600000)
+    diff -= h * 3600000
+    const m = Math.floor(diff / 60000)
+    diff -= m * 60000
+    const s = Math.floor(diff / 1000)
+    if (days) days.textContent = pad(d)
+    if (hours) hours.textContent = pad(h)
+    if (minutes) minutes.textContent = pad(m)
+    if (seconds) seconds.textContent = pad(s)
   }
+  tick()
+  setInterval(tick, 1000)
 
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault()
-    const data = new FormData(form)
-    const name = String(data.get('name') || '').trim()
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const name = String(new FormData(form).get('name') || '').trim()
     status.hidden = false
-    status.textContent = `Thank you${name ? `, ${name}` : ''}! Your submission has been received. For a prompt reply, please also call 07894 525685.`
+    status.textContent = `Thank you${name ? `, ${name}` : ''}! Your message has been received. God bless you — for a quick reply, please also call 07894 525685.`
     form.reset()
   })
 }
