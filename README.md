@@ -1,17 +1,8 @@
-# Elim Brockley Church Website
+# Elim Brockley Website
 
-A modern church website for **Elim Pentecostal Church Brockley** (76–78 Foxberry Road, London SE4 2SH), structured after the information architecture of [Friendship-West Baptist Church](https://www.friendshipwest.org/) and filled with publicly available details about Elim Brockley.
+Church website for **Elim Pentecostal Church Brockley**, restyled to match the visual system of [Friendship-West Baptist Church](https://www.friendshipwest.org/) (colors, typography, section layout, ticker, countdown band, fade-in motion, calendar + worship split, Get Involved, Motto/Mission/Vision, Locate Us).
 
-## Features
-
-- Full-bleed hero with brand-first messaging
-- Worship schedule (Sunday, Wednesday, Friday, Saturday)
-- Vision, mission, and pastor motto
-- Ministries / get involved
-- Leadership team
-- Weekly events
-- Embedded Google Map + contact form
-- Responsive layout and scroll-reveal motion
+Content drawn from public archives of elimbrockley.org.uk, Google Maps listings, Geograph building history notes, and Elim UK charity context.
 
 ## Develop
 
@@ -20,13 +11,11 @@ npm install
 npm run dev
 ```
 
-## Build
+## Build / Pages
 
 ```bash
 npm run build
-npm run preview
+# static output also copied to docs/ for GitHub Pages
 ```
 
-## Sources
-
-Public information drawn from Elim Brockley’s previous site listings, Google Maps place details, and Elim Pentecostal Church context. The previous Tithely site at elimbrockley.org.uk appears inactive.
+Live: https://aa89976566.github.io/elim-pentecostal-church-brockley-/
