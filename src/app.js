@@ -21,39 +21,6 @@ const heroSlides = [
   'gmaps-6.jpg',
 ]
 
-const serviceCards = [
-  {
-    title: 'Sunday Family Worship',
-    body: 'Join us at 11:00 am for praise, the Word, and warm fellowship in the house of God.',
-    img: 'gmaps-3.jpg',
-    href: '#visit',
-  },
-  {
-    title: 'Search the Scriptures',
-    body: 'Sundays 9:50 am. Come early, open the Word, and prepare your heart for worship.',
-    img: 'gmaps-2.jpg',
-    href: '#visit',
-  },
-  {
-    title: 'Mid-Week Service',
-    body: 'Wednesdays 7:00 pm. School of the Spirit. Come hungry for more of God.',
-    img: 'gmaps-1.jpg',
-    href: '#visit',
-  },
-  {
-    title: 'Academy Bible Study',
-    body: 'Fridays 7:00 pm on Zoom. Grow in the Word with the church family.',
-    img: 'gmaps-6.jpg',
-    href: '#visit',
-  },
-  {
-    title: 'Prayer and Choir',
-    body: 'Saturdays: prayer at 9:00 am, choir at 10:00 am. Let us seek the Lord together.',
-    img: 'gmaps-hero.jpg',
-    href: '#visit',
-  },
-]
-
 const events = [
   {
     id: 'family-worship',
@@ -128,21 +95,6 @@ function eventCardSlide(item, b) {
           <h3>${item.title}</h3>
           <p>${item.body}</p>
           <button class="card-link" type="button" data-event-open="${item.id}">learn more</button>
-        </div>
-      </article>
-    </div>
-  `
-}
-
-function cardSlide(item, b) {
-  return `
-    <div class="swiper-slide">
-      <article class="card">
-        <img src="${b}assets/${item.img}" alt="" loading="lazy" />
-        <div class="card-body">
-          <h3>${item.title}</h3>
-          <p>${item.body}</p>
-          <a class="card-link" href="${item.href}">learn more</a>
         </div>
       </article>
     </div>
@@ -320,45 +272,6 @@ export function renderApp(root) {
           </div>
         </div>
       </section>
-
-      <div class="wave-top" aria-hidden="true">
-        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-          <path fill="#007fa7" d="M0,40 C240,70 480,0 720,30 C960,60 1200,10 1440,35 L1440,70 L0,70 Z"></path>
-        </svg>
-      </div>
-
-      <section class="service-section">
-        <div class="wrap">
-          <div class="service-head reveal">
-            <div>
-              <h2>Life at Elim Brockley</h2>
-              <p>
-                You are welcome in the house of God. Come as you are. There is a seat for you, and a family ready to greet you.
-              </p>
-            </div>
-            <div class="carousel-nav">
-              <button type="button" data-service-prev aria-label="Previous">‹</button>
-              <button type="button" data-service-next aria-label="Next">›</button>
-            </div>
-          </div>
-          <div class="card-carousel reveal">
-            <div class="swiper" data-service-swiper>
-              <div class="swiper-wrapper">
-                ${serviceCards.map((c) => cardSlide(c, b)).join('')}
-              </div>
-            </div>
-          </div>
-          <div style="margin-top:1.5rem">
-            <a class="btn btn-light" href="#plan">plan your visit</a>
-          </div>
-        </div>
-      </section>
-
-      <div class="wave-bottom" aria-hidden="true">
-        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-          <path fill="#00b5ef" d="M0,20 C320,60 640,0 960,25 C1120,40 1280,55 1440,20 L1440,0 L0,0 Z"></path>
-        </svg>
-      </div>
 
       <section class="start-section" id="ministries">
         <div class="wrap">
@@ -559,22 +472,6 @@ function bind(root) {
     },
   })
 
-  const serviceSwiper = new Swiper(root.querySelector('[data-service-swiper]'), {
-    modules: [Navigation],
-    loop: false,
-    speed: 400,
-    spaceBetween: 16,
-    slidesPerView: 1.15,
-    watchOverflow: true,
-    breakpoints: {
-      640: { slidesPerView: 2.1 },
-      980: { slidesPerView: 3.2 },
-      1200: { slidesPerView: 4 },
-    },
-  })
-  root.querySelector('[data-service-prev]')?.addEventListener('click', () => serviceSwiper.slidePrev())
-  root.querySelector('[data-service-next]')?.addEventListener('click', () => serviceSwiper.slideNext())
-
   const eventSwiper = new Swiper(root.querySelector('[data-event-swiper]'), {
     modules: [Navigation],
     loop: false,
@@ -704,12 +601,10 @@ function bind(root) {
 
     requestAnimationFrame(() => {
       eventSwiper.update()
-      serviceSwiper.update()
       ScrollTrigger.refresh()
     })
   } else {
     eventSwiper.update()
-    serviceSwiper.update()
   }
 
   // Hard guarantee: event/service cards stay visible
