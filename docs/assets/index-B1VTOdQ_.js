@@ -10,12 +10,13 @@
       </article>
     </div>
   `}function vt(e){let t=dt();e.innerHTML=`
-    <a class="live-bar" href="#plan">
-      Join us this Sunday
-      <span>Family Worship · 11:00 am · 76 to 78 Foxberry Road, Brockley</span>
-    </a>
+    <div class="site-top">
+      <a class="live-bar" href="#plan">
+        <strong class="live-bar-title">Join us this Sunday</strong>
+        <span class="live-bar-sub">Family Worship · 11:00 am · Foxberry Road</span>
+      </a>
 
-    <header class="site-header">
+      <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
           <img class="brand-logo" src="${t}assets/logo-elim.png" alt="Elim Brockley" width="157" height="43" />
@@ -37,6 +38,7 @@
         </nav>
       </div>
     </header>
+    </div>
 
     <main id="top">
       <section class="hero">
@@ -330,4 +332,4 @@
         </span>
       </div>
     </footer>
-  `,yt(e)}function yt(e){let t=e.querySelector(`[data-nav-toggle]`),n=e.querySelector(`[data-nav]`),r=e.querySelector(`.site-header`);t?.addEventListener(`click`,()=>{n.classList.toggle(`open`)}),n?.querySelectorAll(`a`).forEach(e=>e.addEventListener(`click`,()=>n.classList.remove(`open`)));let i=()=>{r?.classList.toggle(`is-scrolled`,window.scrollY>12)};i(),window.addEventListener(`scroll`,i,{passive:!0}),new X(e.querySelector(`[data-hero-swiper]`),{modules:[Z,lt,ut],loop:!0,speed:550,autoplay:{delay:3500,disableOnInteraction:!1},pagination:{el:e.querySelector(`[data-hero-swiper] .swiper-pagination`),clickable:!0},navigation:{nextEl:e.querySelector(`[data-hero-swiper] .swiper-button-next`),prevEl:e.querySelector(`[data-hero-swiper] .swiper-button-prev`)}});let a=new X(e.querySelector(`[data-service-swiper]`),{modules:[Z],loop:!0,speed:400,spaceBetween:16,slidesPerView:1.15,breakpoints:{640:{slidesPerView:2.1},980:{slidesPerView:3.2},1200:{slidesPerView:4}}});e.querySelector(`[data-service-prev]`)?.addEventListener(`click`,()=>a.slidePrev()),e.querySelector(`[data-service-next]`)?.addEventListener(`click`,()=>a.slideNext());let o=new X(e.querySelector(`[data-event-swiper]`),{modules:[Z],loop:!0,speed:400,spaceBetween:16,slidesPerView:1.15,breakpoints:{640:{slidesPerView:2.1},980:{slidesPerView:3.2},1200:{slidesPerView:4}}});e.querySelector(`[data-event-prev]`)?.addEventListener(`click`,()=>o.slidePrev()),e.querySelector(`[data-event-next]`)?.addEventListener(`click`,()=>o.slideNext());let s=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`in`),s.unobserve(e.target))})},{threshold:.14,rootMargin:`0px 0px -8% 0px`});e.querySelectorAll(`.reveal`).forEach(e=>s.observe(e));let c=e.querySelector(`[data-contact-form]`),l=e.querySelector(`[data-form-status]`);c?.addEventListener(`submit`,e=>{e.preventDefault();let t=String(new FormData(c).get(`name`)||``).trim();l.hidden=!1,l.textContent=`God bless you${t?`, ${t}`:``}! Your message has been received. For a quick reply, please call 07894 525685.`,c.reset()})}vt(document.querySelector(`#app`));
+  `,yt(e)}function yt(e){let t=e.querySelector(`[data-nav-toggle]`),n=e.querySelector(`[data-nav]`),r=e.querySelector(`.site-top`)||e.querySelector(`.site-header`);t?.addEventListener(`click`,()=>{n.classList.toggle(`open`)}),n?.querySelectorAll(`a`).forEach(e=>e.addEventListener(`click`,()=>n.classList.remove(`open`)));let i=()=>{r?.classList.toggle(`is-scrolled`,window.scrollY>12)};i(),window.addEventListener(`scroll`,i,{passive:!0}),new X(e.querySelector(`[data-hero-swiper]`),{modules:[Z,lt,ut],loop:!0,speed:550,autoplay:{delay:3500,disableOnInteraction:!1},pagination:{el:e.querySelector(`[data-hero-swiper] .swiper-pagination`),clickable:!0},navigation:{nextEl:e.querySelector(`[data-hero-swiper] .swiper-button-next`),prevEl:e.querySelector(`[data-hero-swiper] .swiper-button-prev`)}});let a=new X(e.querySelector(`[data-service-swiper]`),{modules:[Z],loop:!0,speed:400,spaceBetween:16,slidesPerView:1.15,breakpoints:{640:{slidesPerView:2.1},980:{slidesPerView:3.2},1200:{slidesPerView:4}}});e.querySelector(`[data-service-prev]`)?.addEventListener(`click`,()=>a.slidePrev()),e.querySelector(`[data-service-next]`)?.addEventListener(`click`,()=>a.slideNext());let o=new X(e.querySelector(`[data-event-swiper]`),{modules:[Z],loop:!0,speed:400,spaceBetween:16,slidesPerView:1.15,breakpoints:{640:{slidesPerView:2.1},980:{slidesPerView:3.2},1200:{slidesPerView:4}}});e.querySelector(`[data-event-prev]`)?.addEventListener(`click`,()=>o.slidePrev()),e.querySelector(`[data-event-next]`)?.addEventListener(`click`,()=>o.slideNext());let s=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add(`in`),s.unobserve(e.target))})},{threshold:.14,rootMargin:`0px 0px -8% 0px`});e.querySelectorAll(`.reveal`).forEach(e=>s.observe(e));let c=e.querySelector(`[data-contact-form]`),l=e.querySelector(`[data-form-status]`);c?.addEventListener(`submit`,e=>{e.preventDefault();let t=String(new FormData(c).get(`name`)||``).trim();l.hidden=!1,l.textContent=`God bless you${t?`, ${t}`:``}! Your message has been received. For a quick reply, please call 07894 525685.`,c.reset()})}vt(document.querySelector(`#app`));

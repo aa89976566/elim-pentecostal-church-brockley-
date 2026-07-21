@@ -109,12 +109,13 @@ export function renderApp(root) {
   const b = base()
 
   root.innerHTML = `
-    <a class="live-bar" href="#plan">
-      Join us this Sunday
-      <span>Family Worship · 11:00 am · 76 to 78 Foxberry Road, Brockley</span>
-    </a>
+    <div class="site-top">
+      <a class="live-bar" href="#plan">
+        <strong class="live-bar-title">Join us this Sunday</strong>
+        <span class="live-bar-sub">Family Worship · 11:00 am · Foxberry Road</span>
+      </a>
 
-    <header class="site-header">
+      <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
           <img class="brand-logo" src="${b}assets/logo-elim.png" alt="Elim Brockley" width="157" height="43" />
@@ -136,6 +137,7 @@ export function renderApp(root) {
         </nav>
       </div>
     </header>
+    </div>
 
     <main id="top">
       <section class="hero">
@@ -445,7 +447,7 @@ export function renderApp(root) {
 function bind(root) {
   const toggle = root.querySelector('[data-nav-toggle]')
   const nav = root.querySelector('[data-nav]')
-  const header = root.querySelector('.site-header')
+  const header = root.querySelector('.site-top') || root.querySelector('.site-header')
   toggle?.addEventListener('click', () => {
     nav.classList.toggle('open')
   })
