@@ -5,7 +5,7 @@
         <div class="card-body">
           <h3>${e.title}</h3>
           <p>${e.body}</p>
-          <a class="card-link" href="${e.href}">learn more <span class="arrow">→</span></a>
+          <a class="card-link" href="${e.href}">learn more</a>
         </div>
       </article>
     </div>
