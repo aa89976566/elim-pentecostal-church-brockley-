@@ -98,7 +98,7 @@ function cardSlide(item, b) {
         <div class="card-body">
           <h3>${item.title}</h3>
           <p>${item.body}</p>
-          <a class="card-link" href="${item.href}">learn more <span class="arrow">→</span></a>
+          <a class="card-link" href="${item.href}">learn more</a>
         </div>
       </article>
     </div>
