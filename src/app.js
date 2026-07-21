@@ -25,7 +25,7 @@ const events = [
   {
     id: 'family-worship',
     title: 'Family Worship Service',
-    body: 'Every Sunday · 11:00 am · Foxberry Road',
+    body: 'Sundays · Main gathering',
     img: 'gmaps-3.jpg',
     when: 'Every Sunday, 11:00 am (about 90 minutes)',
     where: '76 to 78 Foxberry Road, Brockley, London SE4 2SH',
@@ -108,7 +108,7 @@ export function renderApp(root) {
     <div class="site-top">
       <a class="live-bar" href="#plan">
         <strong class="live-bar-title">Join us this Sunday</strong>
-        <span class="live-bar-sub">Family Worship · 11:00 am · Foxberry Road</span>
+        <span class="live-bar-sub">Family Worship at 11:00 am</span>
       </a>
 
       <header class="site-header">
@@ -139,16 +139,15 @@ export function renderApp(root) {
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-copy reveal">
+            <p class="hero-kicker">Elim Pentecostal Church Brockley</p>
             <h1>A place of refreshing.<br /><span>Jesus changes everything.</span></h1>
             <p>
-              Welcome to Elim Pentecostal Church Brockley, a family from many nations, gathered to praise God,
-              hear the Word, and walk together in the love of Christ.
+              A family from many nations, gathered to praise God, hear the Word, and walk together in the love of Christ.
             </p>
             <div class="hero-actions">
               <a class="btn btn-solid btn-lg" href="#plan">plan your visit</a>
               <a class="btn btn-lg" href="#events">events</a>
             </div>
-            <p class="hero-meta">Sundays 11:00 am · 76 to 78 Foxberry Road, Brockley SE4 2SH</p>
           </div>
           <div class="hero-slider reveal">
             <div class="swiper" data-hero-swiper>
@@ -167,10 +166,6 @@ export function renderApp(root) {
               <div class="swiper-button-prev"></div>
               <div class="swiper-button-next"></div>
             </div>
-            <p class="photo-credit">
-              Photos:
-              <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
-            </p>
           </div>
         </div>
       </section>
@@ -400,9 +395,9 @@ export function renderApp(root) {
         </div>
         <div>
           <h4>Worship</h4>
-          <a href="#visit">Sundays 11:00 am</a>
-          <a href="#visit">Wednesdays 7:00 pm</a>
-          <a href="#visit">Fridays 7:00 pm Zoom</a>
+          <a href="#events">Events</a>
+          <a href="#times">Service times</a>
+          <a href="#plan">Plan a visit</a>
         </div>
       </div>
       <div class="wrap footer-copy">
@@ -448,14 +443,14 @@ export function renderApp(root) {
 function bind(root) {
   const toggle = root.querySelector('[data-nav-toggle]')
   const nav = root.querySelector('[data-nav]')
-  const header = root.querySelector('.site-top') || root.querySelector('.site-header')
+  const header = root.querySelector('.site-header')
   toggle?.addEventListener('click', () => {
     nav.classList.toggle('open')
   })
   nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')))
 
   const onScroll = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 12)
+    header?.classList.toggle('is-scrolled', window.scrollY > 8)
   }
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
