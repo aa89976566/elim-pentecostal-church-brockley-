@@ -240,7 +240,7 @@ export function renderApp(root) {
               <a class="btn" href="#visit">get directions</a>
             </div>
           </div>
-          <div class="card-carousel reveal">
+          <div class="card-carousel">
             <div class="swiper" data-event-swiper>
               <div class="swiper-wrapper">
                 ${events.map((c) => eventCardSlide(c, b)).join('')}
@@ -561,10 +561,11 @@ function bind(root) {
 
   const serviceSwiper = new Swiper(root.querySelector('[data-service-swiper]'), {
     modules: [Navigation],
-    loop: true,
+    loop: false,
     speed: 400,
     spaceBetween: 16,
     slidesPerView: 1.15,
+    watchOverflow: true,
     breakpoints: {
       640: { slidesPerView: 2.1 },
       980: { slidesPerView: 3.2 },
@@ -576,10 +577,13 @@ function bind(root) {
 
   const eventSwiper = new Swiper(root.querySelector('[data-event-swiper]'), {
     modules: [Navigation],
-    loop: true,
+    loop: false,
     speed: 400,
     spaceBetween: 16,
     slidesPerView: 1.15,
+    watchOverflow: true,
+    observer: true,
+    observeParents: true,
     breakpoints: {
       640: { slidesPerView: 2.1 },
       980: { slidesPerView: 3.2 },
@@ -610,11 +614,15 @@ function bind(root) {
     modal.hidden = true
     document.body.classList.remove('modal-open')
   }
-  root.querySelectorAll('[data-event-open]').forEach((btn) => {
-    btn.addEventListener('click', () => openEventModal(btn.getAttribute('data-event-open')))
-  })
-  root.querySelectorAll('[data-event-close]').forEach((el) => {
-    el.addEventListener('click', closeEventModal)
+  // Event delegation so Swiper slides always keep learn more working
+  root.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-event-open]')
+    if (openBtn) {
+      e.preventDefault()
+      openEventModal(openBtn.getAttribute('data-event-open'))
+      return
+    }
+    if (e.target.closest('[data-event-close]')) closeEventModal()
   })
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeEventModal()
@@ -622,86 +630,95 @@ function bind(root) {
 
   void heroSwiper
 
-  // Mosaic-style motion: GSAP + ScrollTrigger reveals, scrub, stagger
+  // Keep cards/slides visible: avoid opacity:0 on Swiper cards (was hiding Events)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!reduceMotion) {
-    const heroBits = root.querySelectorAll('.hero-copy > *')
-    gsap.from(heroBits, {
-      y: 48,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.1,
-      ease: 'power3.out',
-      delay: 0.05,
-    })
-    gsap.from(root.querySelector('.hero-slider'), {
-      y: 64,
-      opacity: 0,
-      scale: 0.96,
-      filter: 'blur(12px)',
-      duration: 1.15,
-      ease: 'power3.out',
-      delay: 0.15,
-    })
-
-    root.querySelectorAll('.reveal').forEach((el) => {
-      gsap.from(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none',
-        },
-        y: 72,
+    const heroCopy = root.querySelector('.hero-copy')
+    const heroSlider = root.querySelector('.hero-slider')
+    if (heroCopy) {
+      gsap.from(heroCopy.children, {
+        y: 28,
         opacity: 0,
-        scale: 0.985,
-        filter: 'blur(10px)',
-        duration: 1.05,
+        duration: 0.85,
+        stagger: 0.08,
         ease: 'power3.out',
-        clearProps: 'filter',
+        clearProps: 'all',
       })
-    })
-
-    root.querySelectorAll('.time-chip, .start-card, .resource-item, .card').forEach((el, i) => {
-      gsap.from(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 92%',
-          toggleActions: 'play none none none',
-        },
+    }
+    if (heroSlider) {
+      gsap.from(heroSlider, {
         y: 36,
         opacity: 0,
-        duration: 0.75,
-        delay: (i % 4) * 0.06,
-        ease: 'power2.out',
+        duration: 0.9,
+        ease: 'power3.out',
+        delay: 0.1,
+        clearProps: 'all',
+      })
+    }
+
+    root.querySelectorAll('.reveal').forEach((el) => {
+      // Skip carousels/cards so event slides never stay invisible
+      if (el.closest('.card-carousel') || el.classList.contains('card-carousel')) return
+      if (el.closest('.hero')) return
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        clearProps: 'all',
       })
     })
 
-    root.querySelectorAll('.plan-photo img, .faith-section .bg img, .hero-slider img').forEach((img) => {
+    root.querySelectorAll('.plan-photo img, .faith-section .bg img').forEach((img) => {
       const trigger = img.closest('section') || img.parentElement
       gsap.fromTo(
         img,
-        { scale: 1.12, yPercent: -6 },
+        { scale: 1.08 },
         {
           scale: 1,
-          yPercent: 6,
           ease: 'none',
           scrollTrigger: {
             trigger,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 1.1,
+            scrub: 1,
           },
         },
       )
     })
 
-    gsap.to('.marquee-track', {
-      xPercent: -50,
-      ease: 'none',
-      duration: 28,
-      repeat: -1,
+    const marquee = root.querySelector('.marquee-track')
+    if (marquee) {
+      gsap.to(marquee, {
+        xPercent: -50,
+        ease: 'none',
+        duration: 28,
+        repeat: -1,
+      })
+    }
+
+    requestAnimationFrame(() => {
+      eventSwiper.update()
+      serviceSwiper.update()
+      ScrollTrigger.refresh()
     })
+  } else {
+    eventSwiper.update()
+    serviceSwiper.update()
   }
+
+  // Hard guarantee: event/service cards stay visible
+  root.querySelectorAll('.card-carousel .card, .card-carousel .swiper-slide').forEach((el) => {
+    el.style.opacity = '1'
+    el.style.visibility = 'visible'
+    el.style.transform = 'none'
+    el.style.filter = 'none'
+  })
 
   const form = root.querySelector('[data-contact-form]')
   const status = root.querySelector('[data-form-status]')

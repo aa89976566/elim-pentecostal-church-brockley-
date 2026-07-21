@@ -70,11 +70,10 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
   background: var(--cyan);
   color: var(--white);
   text-align: center;
-  padding:
-    max(0.65rem, env(safe-area-inset-top, 0px))
-    max(0.85rem, env(safe-area-inset-right, 0px))
-    0.65rem
-    max(0.85rem, env(safe-area-inset-left, 0px));
+  padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  padding-right: max(0.85rem, env(safe-area-inset-right, 0px));
+  padding-bottom: 0.75rem;
+  padding-left: max(0.85rem, env(safe-area-inset-left, 0px));
   text-decoration: none;
   transition: opacity 0.2s;
 }
@@ -586,6 +585,15 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
 .card-carousel {
   overflow: hidden;
   padding-bottom: 0.5rem;
+  min-height: 280px;
+}
+.card-carousel .swiper {
+  overflow: visible;
+}
+.card-carousel .swiper-slide {
+  height: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 .card {
   background: var(--white);
@@ -593,9 +601,13 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
   border-radius: 14px;
   overflow: hidden;
   height: 100%;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 22px rgba(0, 62, 92, 0.08);
+  opacity: 1 !important;
+  visibility: visible !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .card:hover {
