@@ -50,8 +50,8 @@
               hear the Word, and walk together in the love of Christ.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-solid btn-lg" href="#plan">plan your visit <span class="arrow">→</span></a>
-              <a class="btn btn-lg" href="#times">service times <span class="arrow">→</span></a>
+              <a class="btn btn-solid btn-lg" href="#plan">plan your visit</a>
+              <a class="btn btn-lg" href="#times">service times</a>
             </div>
             <p class="hero-meta">Sundays 11:00 am · 76 to 78 Foxberry Road, Brockley SE4 2SH</p>
           </div>
@@ -116,8 +116,8 @@
               <li><strong>First time?</strong> Tell an usher; we would love to meet you.</li>
             </ul>
             <div class="hero-actions">
-              <a class="btn btn-solid" href="${$}" target="_blank" rel="noreferrer">open in Google Maps <span class="arrow">→</span></a>
-              <a class="btn" href="#visit">let us know you’re coming <span class="arrow">→</span></a>
+              <a class="btn btn-solid" href="${$}" target="_blank" rel="noreferrer">open in Google Maps</a>
+              <a class="btn" href="#visit">let us know you’re coming</a>
             </div>
           </div>
           <div class="plan-photo reveal d1">
@@ -154,7 +154,7 @@
             </div>
           </div>
           <div style="margin-top:1.5rem">
-            <a class="btn btn-light" href="#plan">plan your visit <span class="arrow">→</span></a>
+            <a class="btn btn-light" href="#plan">plan your visit</a>
           </div>
         </div>
       </section>
@@ -179,7 +179,7 @@
                 <button type="button" data-event-prev aria-label="Previous">‹</button>
                 <button type="button" data-event-next aria-label="Next">›</button>
               </div>
-              <a class="btn" href="#plan">plan your visit <span class="arrow">→</span></a>
+              <a class="btn" href="#plan">plan your visit</a>
             </div>
           </div>
           <div class="card-carousel reveal">
@@ -207,17 +207,17 @@
             <article class="start-card reveal">
               <h3>connect</h3>
               <p>Come to Family Worship, stay for fellowship, and let us know you are visiting. We would love to meet you.</p>
-              <a class="btn" href="#visit">plan your visit <span class="arrow">→</span></a>
+              <a class="btn" href="#visit">plan your visit</a>
             </article>
             <article class="start-card reveal">
               <h3>join a ministry</h3>
               <p>Praise Team, Kingdom Kids, Serious 4 GOD Youth, Women of Substance, Men of Valor, Caring Ministry and more.</p>
-              <a class="btn" href="#visit">get involved <span class="arrow">→</span></a>
+              <a class="btn" href="#visit">get involved</a>
             </article>
             <article class="start-card reveal">
               <h3>grow in the word</h3>
               <p>Search the Scriptures on Sundays, Academy Class on Fridays, and mid-week teaching to build a strong faith.</p>
-              <a class="btn" href="#happenings">see times <span class="arrow">→</span></a>
+              <a class="btn" href="#happenings">see times</a>
             </article>
           </div>
         </div>
@@ -235,7 +235,7 @@
             Don’t follow your feelings. Follow the truth.
           </p>
           <div style="margin-top:1.25rem">
-            <a class="btn btn-light" href="#visit">come and see <span class="arrow">→</span></a>
+            <a class="btn btn-light" href="#visit">come and see</a>
           </div>
         </div>
       </section>
@@ -246,7 +246,7 @@
           <div class="resource-grid reveal">
             ${gt.map(e=>`
               <a class="resource-item" href="${e.href}" ${e.href.startsWith(`http`)?`target="_blank" rel="noreferrer"`:``}>
-                <span>${e.label}</span><span class="arrow">→</span>
+                <span>${e.label}</span>
               </a>
             `).join(``)}
           </div>
@@ -287,7 +287,7 @@
                 <input name="phone" type="tel" autocomplete="tel" />
                 <label>Message</label>
                 <textarea name="message" rows="4" required></textarea>
-                <button class="btn btn-solid" type="submit" style="margin-top:1rem">send message <span class="arrow">→</span></button>
+                <button class="btn btn-solid" type="submit" style="margin-top:1rem">send message</button>
                 <p class="form-status" data-form-status hidden></p>
               </form>
             </div>

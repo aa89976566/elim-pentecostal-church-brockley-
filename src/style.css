@@ -220,16 +220,17 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
   background: var(--ink);
 }
 
-/* BUTTONS — Calvary expand + arrow */
+/* BUTTONS: Calvary expand */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   border: 2px solid var(--cyan);
   background: transparent;
   color: var(--cyan-deep);
   border-radius: 999px;
-  padding: 0.72rem 1.2rem 0.72rem 1.15rem;
+  padding: 0.72rem 1.35rem;
   font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
@@ -244,20 +245,12 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
     box-shadow 300ms ease,
     transform 200ms ease;
 }
-.btn .arrow {
-  display: inline-flex;
-  font-size: 1.05em;
-  line-height: 1;
-  transition: transform 300ms ease;
-}
 .btn:hover {
   background: var(--cyan);
   color: var(--white);
   border-color: var(--cyan);
-  padding-right: 1.65rem;
   box-shadow: 0 10px 24px rgba(0, 181, 239, 0.28);
 }
-.btn:hover .arrow { transform: translateX(5px); }
 .btn:active { transform: scale(0.98); }
 .btn:focus-visible {
   outline: 3px solid rgba(0, 181, 239, 0.35);
