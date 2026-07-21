@@ -24,7 +24,10 @@ const heroSlides = [
 const events = [
   {
     id: 'family-worship',
-    title: 'Family Worship Service',
+    title: 'Family Worship',
+    date: 'Every Sunday',
+    label: 'Sunday Gathering',
+    tone: 'cyan',
     body: 'Sundays · Main gathering',
     img: 'gmaps-3.jpg',
     when: 'Every Sunday, 11:00 am (about 90 minutes)',
@@ -36,6 +39,9 @@ const events = [
   {
     id: 'midweek',
     title: 'Mid-Week Service',
+    date: 'Every Wednesday',
+    label: 'School of the Spirit',
+    tone: 'ink',
     body: 'Wednesdays · 7:00 pm · Main Sanctuary',
     img: 'gmaps-2.jpg',
     when: 'Every Wednesday, 7:00 pm to 9:00 pm',
@@ -46,8 +52,11 @@ const events = [
   },
   {
     id: 'academy',
-    title: 'Academy Class (Zoom)',
-    body: 'Fridays · 7:00 pm · Meeting ID 4539452193',
+    title: 'Academy Class',
+    date: 'Every Friday',
+    label: 'Bible Study',
+    tone: 'warm',
+    body: 'Fridays · 7:00 pm · Zoom',
     img: 'gmaps-1.jpg',
     when: 'Every Friday, 7:00 pm',
     where: 'Online via Zoom',
@@ -58,24 +67,16 @@ const events = [
   {
     id: 'morning-prayer',
     title: 'Morning Prayer',
-    body: 'Saturdays · 9:00 am · Come and pray with us',
+    date: 'Every Saturday',
+    label: 'Prayer',
+    tone: 'deep',
+    body: 'Saturdays · 9:00 am',
     img: 'gmaps-6.jpg',
     when: 'Every Saturday, 9:00 am',
     where: 'Elim Brockley, Foxberry Road',
     details:
       'Start the weekend seeking God together. A quiet, faith-filled time of prayer for the church, community, and personal needs.',
     expect: 'Open to all. Stay afterwards if you can for fellowship before choir at 10:00 am.',
-  },
-  {
-    id: 'early-prayer',
-    title: 'Early Morning Prayer',
-    body: 'Tue to Fri · 6:00 to 7:00 am · Start the day with God',
-    img: 'gmaps-hero.jpg',
-    when: 'Tuesday to Friday, 6:00 am to 7:00 am',
-    where: 'Elim Brockley, Foxberry Road',
-    details:
-      'Begin the day with God before work and school. A short, strong prayer meeting for anyone who wants to seek the Lord early.',
-    expect: 'Arrive a few minutes early. The meeting finishes by 7:00 am so you can continue your day.',
   },
 ]
 
@@ -86,18 +87,18 @@ const resources = [
   { label: 'call us', href: 'tel:+447764984907' },
 ]
 
-function eventCardSlide(item, b) {
+function comingUpCard(item, b) {
   return `
-    <div class="swiper-slide">
-      <article class="card">
+    <button class="coming-card" type="button" data-event-open="${item.id}">
+      <div class="coming-card-media">
         <img src="${b}assets/${item.img}" alt="" loading="lazy" />
-        <div class="card-body">
-          <h3>${item.title}</h3>
-          <p>${item.body}</p>
-          <button class="card-link" type="button" data-event-open="${item.id}">learn more</button>
-        </div>
-      </article>
-    </div>
+        <span class="coming-card-banner tone-${item.tone}">${item.label}</span>
+      </div>
+      <div class="coming-card-copy">
+        <h3>${item.title}</h3>
+        <p>${item.date}</p>
+      </div>
+    </button>
   `
 }
 
@@ -170,29 +171,11 @@ export function renderApp(root) {
         </div>
       </section>
 
-      <section class="events-section events-section--home" id="events">
+      <section class="coming-up" id="events">
         <div class="wrap">
-          <div class="events-head reveal">
-            <div>
-              <h2 class="section-title">Events</h2>
-              <p class="section-lead">
-                Upcoming gatherings at Elim Brockley. Tap learn more for times, place, and what to expect.
-              </p>
-            </div>
-            <div class="events-actions">
-              <div class="carousel-nav is-light">
-                <button type="button" data-event-prev aria-label="Previous">‹</button>
-                <button type="button" data-event-next aria-label="Next">›</button>
-              </div>
-              <a class="btn" href="#visit">get directions</a>
-            </div>
-          </div>
-          <div class="card-carousel">
-            <div class="swiper" data-event-swiper>
-              <div class="swiper-wrapper">
-                ${events.map((c) => eventCardSlide(c, b)).join('')}
-              </div>
-            </div>
+          <h2 class="coming-up-title reveal">Coming Up In Church</h2>
+          <div class="coming-up-grid reveal">
+            ${events.map((c) => comingUpCard(c, b)).join('')}
           </div>
         </div>
       </section>
@@ -467,30 +450,12 @@ function bind(root) {
     },
   })
 
-  const eventSwiper = new Swiper(root.querySelector('[data-event-swiper]'), {
-    modules: [Navigation],
-    loop: false,
-    speed: 400,
-    spaceBetween: 16,
-    slidesPerView: 1.15,
-    watchOverflow: true,
-    observer: true,
-    observeParents: true,
-    breakpoints: {
-      640: { slidesPerView: 2.1 },
-      980: { slidesPerView: 3.2 },
-      1200: { slidesPerView: 4 },
-    },
-  })
-  root.querySelector('[data-event-prev]')?.addEventListener('click', () => eventSwiper.slidePrev())
-  root.querySelector('[data-event-next]')?.addEventListener('click', () => eventSwiper.slideNext())
-
   const modal = root.querySelector('[data-event-modal]')
   const openEventModal = (id) => {
     const event = events.find((e) => e.id === id)
     if (!event || !modal) return
     modal.querySelector('[data-event-title]').textContent = event.title
-    modal.querySelector('[data-event-summary]').textContent = event.body
+    modal.querySelector('[data-event-summary]').textContent = event.when
     modal.querySelector('[data-event-when]').textContent = event.when
     modal.querySelector('[data-event-where]').textContent = event.where
     modal.querySelector('[data-event-details]').textContent = event.details
@@ -506,7 +471,6 @@ function bind(root) {
     modal.hidden = true
     document.body.classList.remove('modal-open')
   }
-  // Event delegation so Swiper slides always keep learn more working
   root.addEventListener('click', (e) => {
     const openBtn = e.target.closest('[data-event-open]')
     if (openBtn) {
@@ -522,7 +486,6 @@ function bind(root) {
 
   void heroSwiper
 
-  // Keep cards/slides visible: avoid opacity:0 on Swiper cards (was hiding Events)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!reduceMotion) {
     const heroCopy = root.querySelector('.hero-copy')
@@ -549,8 +512,6 @@ function bind(root) {
     }
 
     root.querySelectorAll('.reveal').forEach((el) => {
-      // Skip carousels/cards so event slides never stay invisible
-      if (el.closest('.card-carousel') || el.classList.contains('card-carousel')) return
       if (el.closest('.hero')) return
       gsap.from(el, {
         scrollTrigger: {
@@ -562,6 +523,22 @@ function bind(root) {
         opacity: 0,
         duration: 0.85,
         ease: 'power3.out',
+        clearProps: 'all',
+      })
+    })
+
+    root.querySelectorAll('.coming-card').forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 92%',
+          once: true,
+        },
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        delay: (i % 4) * 0.08,
+        ease: 'power2.out',
         clearProps: 'all',
       })
     })
@@ -594,22 +571,8 @@ function bind(root) {
       })
     }
 
-    requestAnimationFrame(() => {
-      eventSwiper.update()
-      ScrollTrigger.refresh()
-    })
-  } else {
-    eventSwiper.update()
+    requestAnimationFrame(() => ScrollTrigger.refresh())
   }
-
-  // Hard guarantee: event/service cards stay visible
-  root.querySelectorAll('.card-carousel .card, .card-carousel .swiper-slide').forEach((el) => {
-    el.style.opacity = '1'
-    el.style.visibility = 'visible'
-    el.style.transform = 'none'
-    el.style.filter = 'none'
-  })
-
   const form = root.querySelector('[data-contact-form]')
   const status = root.querySelector('[data-form-status]')
   form?.addEventListener('submit', (e) => {
