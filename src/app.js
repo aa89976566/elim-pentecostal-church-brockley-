@@ -5,38 +5,47 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 
 const base = () => import.meta.env.BASE_URL
+const MAPS_URL = 'https://maps.app.goo.gl/aV3dmxdsHf6BjVR3A?g_st=ic'
+const MAPS_EMBED =
+  'https://maps.google.com/maps?q=Elim%20Pentecostal%20Church%20Brockley%2C%2076-78%20Foxberry%20Rd%2C%20London%20SE4%202SH&z=16&output=embed'
 
-const heroSlides = ['hero-alt.jpg', 'worship.jpg', 'community.jpg', 'sunday-service.jpg', 'welcome-slide.jpg']
+const heroSlides = [
+  'slide-sanctuary.jpg',
+  'banner-family.jpg',
+  'banner-praise.jpg',
+  'banner-nations.jpg',
+  'slide-worship.jpg',
+]
 
 const serviceCards = [
   {
     title: 'Sunday Family Worship',
     body: 'Join us at 11:00 am for praise, the Word, and warm fellowship in the house of God.',
-    img: 'sunday-service.jpg',
+    img: 'banner-family.jpg',
     href: '#visit',
   },
   {
     title: 'Search the Scriptures',
-    body: 'Sundays 9:50 am — come early, open the Word, and prepare your heart for worship.',
-    img: 'welcome-slide.jpg',
+    body: 'Sundays 9:50 am. Come early, open the Word, and prepare your heart for worship.',
+    img: 'slide-worship.jpg',
     href: '#visit',
   },
   {
     title: 'Mid-Week Service',
-    body: 'Wednesdays 7:00 pm — School of the Spirit. Come hungry for more of God.',
-    img: 'worship.jpg',
+    body: 'Wednesdays 7:00 pm. School of the Spirit. Come hungry for more of God.',
+    img: 'banner-praise.jpg',
     href: '#visit',
   },
   {
     title: 'Academy Bible Study',
     body: 'Fridays 7:00 pm on Zoom. Grow in the Word with the church family.',
-    img: 'community.jpg',
+    img: 'banner-nations.jpg',
     href: '#visit',
   },
   {
-    title: 'Prayer & Choir',
-    body: 'Saturdays: prayer at 9:00 am, choir at 10:00 am. Let’s seek the Lord together.',
-    img: 'hero-alt.jpg',
+    title: 'Prayer and Choir',
+    body: 'Saturdays: prayer at 9:00 am, choir at 10:00 am. Let us seek the Lord together.',
+    img: 'slide-sanctuary.jpg',
     href: '#visit',
   },
 ]
@@ -45,38 +54,38 @@ const events = [
   {
     title: 'Family Worship Service',
     body: 'Every Sunday · 11:00 am · Foxberry Road',
-    img: 'sunday-service.jpg',
+    img: 'banner-family.jpg',
     href: '#visit',
   },
   {
     title: 'Mid-Week Service',
     body: 'Wednesdays · 7:00 pm · Main Sanctuary',
-    img: 'worship.jpg',
+    img: 'banner-praise.jpg',
     href: '#visit',
   },
   {
     title: 'Academy Class (Zoom)',
     body: 'Fridays · 7:00 pm · Meeting ID 4539452193',
-    img: 'community.jpg',
+    img: 'banner-nations.jpg',
     href: '#visit',
   },
   {
     title: 'Morning Prayer',
     body: 'Saturdays · 9:00 am · Come and pray with us',
-    img: 'welcome-slide.jpg',
+    img: 'slide-worship.jpg',
     href: '#visit',
   },
   {
     title: 'Early Morning Prayer',
-    body: 'Tue–Fri · 6:00–7:00 am · Start the day with God',
-    img: 'hero-alt.jpg',
+    body: 'Tue to Fri · 6:00 to 7:00 am · Start the day with God',
+    img: 'slide-sanctuary.jpg',
     href: '#visit',
   },
 ]
 
 const resources = [
   { label: 'prayer', href: 'tel:+447894525685' },
-  { label: 'directions', href: 'https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6' },
+  { label: 'directions', href: MAPS_URL },
   { label: 'elim uk', href: 'https://www.elim.org.uk/' },
   { label: 'call us', href: 'tel:+447764984907' },
 ]
@@ -102,13 +111,13 @@ export function renderApp(root) {
   root.innerHTML = `
     <a class="live-bar" href="#plan">
       Join us this Sunday
-      <span>Family Worship · 11:00 am · 76–78 Foxberry Road, Brockley</span>
+      <span>Family Worship · 11:00 am · 76 to 78 Foxberry Road, Brockley</span>
     </a>
 
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <img class="brand-logo" src="${b}assets/logo-elim.png" alt="Elim Brockley" width="157" height="43" />
           <span>
             <strong>Elim Brockley</strong>
             <em>A Place Of Refreshing</em>
@@ -134,14 +143,14 @@ export function renderApp(root) {
           <div class="hero-copy reveal">
             <h1>A place of refreshing.<br /><span>Jesus changes everything.</span></h1>
             <p>
-              Welcome to Elim Pentecostal Church Brockley — a family from many nations, gathered to praise God,
+              Welcome to Elim Pentecostal Church Brockley, a family from many nations, gathered to praise God,
               hear the Word, and walk together in the love of Christ.
             </p>
             <div class="hero-actions">
               <a class="btn btn-solid btn-lg" href="#plan">plan your visit <span class="arrow">→</span></a>
               <a class="btn btn-lg" href="#times">service times <span class="arrow">→</span></a>
             </div>
-            <p class="hero-meta">Sundays 11:00 am · 76–78 Foxberry Road, Brockley SE4 2SH</p>
+            <p class="hero-meta">Sundays 11:00 am · 76 to 78 Foxberry Road, Brockley SE4 2SH</p>
           </div>
           <div class="hero-slider reveal">
             <div class="swiper" data-hero-swiper>
@@ -166,10 +175,10 @@ export function renderApp(root) {
 
       <section class="intro-strip" id="about">
         <div class="wrap reveal">
-          <h2>A family church in the heart of Brockley</h2>
+          <h2>We are Elim Brockley</h2>
           <p>
-            From many nations, one body in Christ. We gather to worship, search the Scriptures, pray, and refresh weary souls
-            in the house of God.
+            A vibrant community with one common desire: to experience God, enjoy people, communicate His Word,
+            equip His people, learn together, and celebrate the King and His kingdom.
           </p>
         </div>
       </section>
@@ -195,21 +204,21 @@ export function renderApp(root) {
             <h2>Plan your visit</h2>
             <p>
               Come as you are. Services last about 90 minutes, with lively praise, the Word of God, and warm fellowship.
-              Kingdom Kids serve during the main service, and there’s always someone ready to welcome you at the door.
+              Kingdom Kids serve during the main service, and there is always someone ready to welcome you at the door.
             </p>
             <ul class="plan-ways">
-              <li><strong>What to wear</strong> — come comfortable; we’re a family church.</li>
-              <li><strong>Parking &amp; train</strong> — a few minutes’ walk from Brockley station.</li>
-              <li><strong>Kids</strong> — Kingdom Kids during Family Worship.</li>
-              <li><strong>First time?</strong> — tell an usher; we’d love to meet you.</li>
+              <li><strong>What to wear:</strong> come comfortable; we are a family church.</li>
+              <li><strong>Parking and train:</strong> a few minutes’ walk from Brockley station.</li>
+              <li><strong>Kids:</strong> Kingdom Kids during Family Worship.</li>
+              <li><strong>First time?</strong> Tell an usher; we would love to meet you.</li>
             </ul>
             <div class="hero-actions">
-              <a class="btn btn-solid" href="#visit">get directions <span class="arrow">→</span></a>
+              <a class="btn btn-solid" href="${MAPS_URL}" target="_blank" rel="noreferrer">open in Google Maps <span class="arrow">→</span></a>
               <a class="btn" href="#visit">let us know you’re coming <span class="arrow">→</span></a>
             </div>
           </div>
           <div class="plan-photo reveal d1">
-            <img src="${b}assets/welcome-slide.jpg" alt="Welcome to Elim Brockley" loading="lazy" />
+            <img src="${b}assets/banner-family.jpg" alt="Welcome to Elim Brockley" loading="lazy" />
           </div>
         </div>
       </section>
@@ -226,7 +235,7 @@ export function renderApp(root) {
             <div>
               <h2>Life at Elim Brockley</h2>
               <p>
-                You’re welcome in the house of God. Come as you are — there’s a seat for you, and a family ready to greet you.
+                You are welcome in the house of God. Come as you are. There is a seat for you, and a family ready to greet you.
               </p>
             </div>
             <div class="carousel-nav">
@@ -259,7 +268,7 @@ export function renderApp(root) {
             <div>
               <h2 class="section-title">What’s happening</h2>
               <p class="section-lead">
-                Mid-week meetings, prayer, Bible study and Sunday celebration — stay connected with the family.
+                Mid-week meetings, prayer, Bible study and Sunday celebration. Stay connected with the family.
               </p>
             </div>
             <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
@@ -294,7 +303,7 @@ export function renderApp(root) {
           <div class="start-grid">
             <article class="start-card reveal">
               <h3>connect</h3>
-              <p>Come to Family Worship, stay for fellowship, and let us know you’re visiting — we would love to meet you.</p>
+              <p>Come to Family Worship, stay for fellowship, and let us know you are visiting. We would love to meet you.</p>
               <a class="btn" href="#visit">plan your visit <span class="arrow">→</span></a>
             </article>
             <article class="start-card reveal">
@@ -313,14 +322,14 @@ export function renderApp(root) {
 
       <section class="faith-section">
         <div class="bg" aria-hidden="true">
-          <img src="${b}assets/community.jpg" alt="" />
+          <img src="${b}assets/slide-sanctuary.jpg" alt="" />
         </div>
         <div class="wrap faith-inner reveal">
           <h2>Since 2001 · Still refreshing souls</h2>
           <p>
             Founded under Pastor Emmanuel and Christine Nelson, Elim Brockley began in a small upper room in Forest Hill
-            and, by God’s grace, was planted on Foxberry Road — a place of refreshing for Brockley and beyond.
-            Don’t follow your feelings — follow the truth.
+            and, by God’s grace, was planted on Foxberry Road, a place of refreshing for Brockley and beyond.
+            Don’t follow your feelings. Follow the truth.
           </p>
           <div style="margin-top:1.25rem">
             <a class="btn btn-light" href="#visit">come and see <span class="arrow">→</span></a>
@@ -351,16 +360,17 @@ export function renderApp(root) {
             <div class="panel-head">Locate us</div>
             <div class="panel-body">
               <p>We are waiting to welcome you.</p>
-              <div class="meta-row"><strong>Address</strong><span>76–78 Foxberry Road, Brockley, London SE4 2SH</span></div>
+              <div class="meta-row"><strong>Address</strong><span>76 to 78 Foxberry Road, Brockley, London SE4 2SH</span></div>
               <div class="meta-row"><strong>Phone</strong><span><a href="tel:+447894525685">07894 525685</a> · <a href="tel:+447764984907">07764 984907</a></span></div>
               <div class="meta-row"><strong>Train</strong><span>A few minutes’ walk from Brockley station</span></div>
-              <div class="meta-row"><strong>Office</strong><span>Monday–Friday, 9:00 am – 3:00 pm</span></div>
+              <div class="meta-row"><strong>Office</strong><span>Monday to Friday, 9:00 am to 3:00 pm</span></div>
+              <div class="meta-row"><strong>Photos</strong><span><a href="${MAPS_URL}" target="_blank" rel="noreferrer">View place photos on Google Maps</a></span></div>
               <div class="map-frame">
                 <iframe
                   title="Elim Brockley map"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=Elim%20Pentecostal%20Church%20Brockley%2C%2076-78%20Foxberry%20Rd%2C%20London%20SE4%202SH&z=16&output=embed"
+                  src="${MAPS_EMBED}"
                 ></iframe>
               </div>
             </div>
@@ -391,7 +401,7 @@ export function renderApp(root) {
       <div class="wrap footer-grid">
         <div>
           <div class="footer-brand">Elim Brockley</div>
-          <p>A Place Of Refreshing · Elim Pentecostal Church<br />76–78 Foxberry Road, London SE4 2SH</p>
+          <p>A Place Of Refreshing · Elim Pentecostal Church<br />76 to 78 Foxberry Road, London SE4 2SH</p>
         </div>
         <div>
           <h4>About</h4>
@@ -402,7 +412,7 @@ export function renderApp(root) {
         <div>
           <h4>Connect</h4>
           <a href="tel:+447894525685">07894 525685</a>
-          <a href="https://maps.app.goo.gl/Rdf13dQ8RuA2b57C6" target="_blank" rel="noreferrer">Google Maps</a>
+          <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
           <a href="https://www.elim.org.uk/" target="_blank" rel="noreferrer">Elim UK</a>
         </div>
         <div>
@@ -413,8 +423,14 @@ export function renderApp(root) {
         </div>
       </div>
       <div class="wrap footer-copy">
-        Part of the Elim Foursquare Gospel Alliance · Charity 251549 (England &amp; Wales) · SC037754 (Scotland)<br />
-        © ${new Date().getFullYear()} Elim Pentecostal Church Brockley.
+        Part of the Elim Foursquare Gospel Alliance · Charity 251549 (England and Wales) · SC037754 (Scotland)<br />
+        © ${new Date().getFullYear()} Elim Pentecostal Church Brockley.<br />
+        <span class="credits">
+          Site photos from the church’s own archived website (elimbrockley.org.uk via Internet Archive).
+          Location map embedded from Google Maps. Place photos open on
+          <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
+          rather than being copied onto this site.
+        </span>
       </div>
     </footer>
   `
