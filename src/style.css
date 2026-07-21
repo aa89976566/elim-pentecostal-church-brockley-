@@ -39,7 +39,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
   margin-inline: auto;
 }
 
-/* TOP LIVE BAR — Calvary style */
+/* TOP LIVE BAR: Calvary style */
 .live-bar {
   background: var(--cyan);
   color: var(--white);
@@ -95,7 +95,14 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
   box-shadow: 0 0 0 2px #e8f8fd;
   transition: transform 0.3s ease;
 }
-.brand:hover .brand-mark { transform: scale(1.06); }
+.brand-logo {
+  width: auto;
+  height: 36px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.brand:hover .brand-mark,
+.brand:hover .brand-logo { transform: scale(1.06); }
 .brand strong { font-size: 17px; display: block; line-height: 1.1; }
 .brand em {
   font-style: normal;
@@ -831,6 +838,18 @@ input:focus, textarea:focus {
   padding-top: 1.25rem;
   font-size: 0.82rem;
   opacity: 0.75;
+}
+.footer-copy .credits {
+  display: block;
+  margin-top: 0.65rem;
+  max-width: 52rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+.footer-copy .credits a {
+  display: inline;
+  color: var(--cyan-soft);
+  opacity: 1;
 }
 
 /* reveal */
