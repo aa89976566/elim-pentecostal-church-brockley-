@@ -1,8 +1,12 @@
 import Swiper from 'swiper'
 import { Navigation, Pagination, Autoplay } from 'swiper/modules'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const base = () => import.meta.env.BASE_URL
 const MAPS_URL = 'https://maps.app.goo.gl/aV3dmxdsHf6BjVR3A?g_st=ic'
@@ -186,6 +190,27 @@ export function renderApp(root) {
             A vibrant community with one common desire: to experience God, enjoy people, communicate His Word,
             equip His people, learn together, and celebrate the King and His kingdom.
           </p>
+        </div>
+      </section>
+
+      <section class="marquee-section" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>You belong here</span>
+            <span>Believe</span>
+            <span>Belong</span>
+            <span>Become</span>
+            <span>A place of refreshing</span>
+            <span>Jesus changes everything</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>You belong here</span>
+            <span>Believe</span>
+            <span>Belong</span>
+            <span>Become</span>
+            <span>A place of refreshing</span>
+            <span>Jesus changes everything</span>
+          </div>
         </div>
       </section>
 
@@ -503,18 +528,86 @@ function bind(root) {
 
   void heroSwiper
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in')
-          io.unobserve(e.target)
-        }
+  // Mosaic-style motion: GSAP + ScrollTrigger reveals, scrub, stagger
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduceMotion) {
+    const heroBits = root.querySelectorAll('.hero-copy > *')
+    gsap.from(heroBits, {
+      y: 48,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.1,
+      ease: 'power3.out',
+      delay: 0.05,
+    })
+    gsap.from(root.querySelector('.hero-slider'), {
+      y: 64,
+      opacity: 0,
+      scale: 0.96,
+      filter: 'blur(12px)',
+      duration: 1.15,
+      ease: 'power3.out',
+      delay: 0.15,
+    })
+
+    root.querySelectorAll('.reveal').forEach((el) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+        y: 72,
+        opacity: 0,
+        scale: 0.985,
+        filter: 'blur(10px)',
+        duration: 1.05,
+        ease: 'power3.out',
+        clearProps: 'filter',
       })
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
-  )
-  root.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+    })
+
+    root.querySelectorAll('.time-chip, .start-card, .resource-item, .card').forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 92%',
+          toggleActions: 'play none none none',
+        },
+        y: 36,
+        opacity: 0,
+        duration: 0.75,
+        delay: (i % 4) * 0.06,
+        ease: 'power2.out',
+      })
+    })
+
+    root.querySelectorAll('.plan-photo img, .faith-section .bg img, .hero-slider img').forEach((img) => {
+      const trigger = img.closest('section') || img.parentElement
+      gsap.fromTo(
+        img,
+        { scale: 1.12, yPercent: -6 },
+        {
+          scale: 1,
+          yPercent: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.1,
+          },
+        },
+      )
+    })
+
+    gsap.to('.marquee-track', {
+      xPercent: -50,
+      ease: 'none',
+      duration: 28,
+      repeat: -1,
+    })
+  }
 
   const form = root.querySelector('[data-contact-form]')
   const status = root.querySelector('[data-form-status]')
