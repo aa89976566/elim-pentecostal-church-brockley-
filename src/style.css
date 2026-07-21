@@ -434,6 +434,17 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.2; }
 .hero-slider .swiper-button-prev:hover {
   transform: scale(0.85);
 }
+.photo-credit {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+}
+.photo-credit a {
+  color: var(--cyan-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 /* WAVE DIVIDER + DARK SERVICE SECTION */
 .wave-top,

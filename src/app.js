@@ -10,42 +10,42 @@ const MAPS_EMBED =
   'https://maps.google.com/maps?q=Elim%20Pentecostal%20Church%20Brockley%2C%2076-78%20Foxberry%20Rd%2C%20London%20SE4%202SH&z=16&output=embed'
 
 const heroSlides = [
-  'slide-sanctuary.jpg',
-  'banner-family.jpg',
-  'banner-praise.jpg',
-  'banner-nations.jpg',
-  'slide-worship.jpg',
+  'gmaps-hero.jpg',
+  'gmaps-3.jpg',
+  'gmaps-2.jpg',
+  'gmaps-1.jpg',
+  'gmaps-6.jpg',
 ]
 
 const serviceCards = [
   {
     title: 'Sunday Family Worship',
     body: 'Join us at 11:00 am for praise, the Word, and warm fellowship in the house of God.',
-    img: 'banner-family.jpg',
+    img: 'gmaps-3.jpg',
     href: '#visit',
   },
   {
     title: 'Search the Scriptures',
     body: 'Sundays 9:50 am. Come early, open the Word, and prepare your heart for worship.',
-    img: 'slide-worship.jpg',
+    img: 'gmaps-2.jpg',
     href: '#visit',
   },
   {
     title: 'Mid-Week Service',
     body: 'Wednesdays 7:00 pm. School of the Spirit. Come hungry for more of God.',
-    img: 'banner-praise.jpg',
+    img: 'gmaps-1.jpg',
     href: '#visit',
   },
   {
     title: 'Academy Bible Study',
     body: 'Fridays 7:00 pm on Zoom. Grow in the Word with the church family.',
-    img: 'banner-nations.jpg',
+    img: 'gmaps-6.jpg',
     href: '#visit',
   },
   {
     title: 'Prayer and Choir',
     body: 'Saturdays: prayer at 9:00 am, choir at 10:00 am. Let us seek the Lord together.',
-    img: 'slide-sanctuary.jpg',
+    img: 'gmaps-hero.jpg',
     href: '#visit',
   },
 ]
@@ -54,31 +54,31 @@ const events = [
   {
     title: 'Family Worship Service',
     body: 'Every Sunday · 11:00 am · Foxberry Road',
-    img: 'banner-family.jpg',
+    img: 'gmaps-3.jpg',
     href: '#visit',
   },
   {
     title: 'Mid-Week Service',
     body: 'Wednesdays · 7:00 pm · Main Sanctuary',
-    img: 'banner-praise.jpg',
+    img: 'gmaps-2.jpg',
     href: '#visit',
   },
   {
     title: 'Academy Class (Zoom)',
     body: 'Fridays · 7:00 pm · Meeting ID 4539452193',
-    img: 'banner-nations.jpg',
+    img: 'gmaps-1.jpg',
     href: '#visit',
   },
   {
     title: 'Morning Prayer',
     body: 'Saturdays · 9:00 am · Come and pray with us',
-    img: 'slide-worship.jpg',
+    img: 'gmaps-6.jpg',
     href: '#visit',
   },
   {
     title: 'Early Morning Prayer',
     body: 'Tue to Fri · 6:00 to 7:00 am · Start the day with God',
-    img: 'slide-sanctuary.jpg',
+    img: 'gmaps-hero.jpg',
     href: '#visit',
   },
 ]
@@ -159,7 +159,7 @@ export function renderApp(root) {
                   .map(
                     (src) => `
                   <div class="swiper-slide">
-                    <img src="${b}assets/${src}" alt="Elim Brockley church life" />
+                    <img src="${b}assets/${src}" alt="Elim Brockley on Google Maps" />
                   </div>
                 `,
                   )
@@ -169,6 +169,10 @@ export function renderApp(root) {
               <div class="swiper-button-prev"></div>
               <div class="swiper-button-next"></div>
             </div>
+            <p class="photo-credit">
+              Photos:
+              <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
+            </p>
           </div>
         </div>
       </section>
@@ -218,7 +222,7 @@ export function renderApp(root) {
             </div>
           </div>
           <div class="plan-photo reveal d1">
-            <img src="${b}assets/banner-family.jpg" alt="Welcome to Elim Brockley" loading="lazy" />
+            <img src="${b}assets/gmaps-3.jpg" alt="Elim Brockley from Google Maps" loading="lazy" />
           </div>
         </div>
       </section>
@@ -322,7 +326,7 @@ export function renderApp(root) {
 
       <section class="faith-section">
         <div class="bg" aria-hidden="true">
-          <img src="${b}assets/slide-sanctuary.jpg" alt="" />
+          <img src="${b}assets/gmaps-2.jpg" alt="" />
         </div>
         <div class="wrap faith-inner reveal">
           <h2>Since 2001 · Still refreshing souls</h2>
@@ -426,10 +430,10 @@ export function renderApp(root) {
         Part of the Elim Foursquare Gospel Alliance · Charity 251549 (England and Wales) · SC037754 (Scotland)<br />
         © ${new Date().getFullYear()} Elim Pentecostal Church Brockley.<br />
         <span class="credits">
-          Site photos from the church’s own archived website (elimbrockley.org.uk via Internet Archive).
-          Location map embedded from Google Maps. Place photos open on
-          <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
-          rather than being copied onto this site.
+          Photos shown on this site are from the church’s Google Maps place listing.
+          Source:
+          <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps · Elim Pentecostal Church Brockley</a>.
+          Map embed also provided by Google Maps.
         </span>
       </div>
     </footer>
