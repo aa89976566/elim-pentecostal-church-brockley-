@@ -56,34 +56,59 @@ const serviceCards = [
 
 const events = [
   {
+    id: 'family-worship',
     title: 'Family Worship Service',
     body: 'Every Sunday · 11:00 am · Foxberry Road',
     img: 'gmaps-3.jpg',
-    href: '#visit',
+    when: 'Every Sunday, 11:00 am (about 90 minutes)',
+    where: '76 to 78 Foxberry Road, Brockley, London SE4 2SH',
+    details:
+      'Our main Sunday gathering with praise, the Word of God, and warm fellowship. Kingdom Kids serve during the service, and first-time guests are always welcome.',
+    expect: 'Come as you are. Parking is street-based nearby, and Brockley station is a few minutes’ walk.',
   },
   {
+    id: 'midweek',
     title: 'Mid-Week Service',
     body: 'Wednesdays · 7:00 pm · Main Sanctuary',
     img: 'gmaps-2.jpg',
-    href: '#visit',
+    when: 'Every Wednesday, 7:00 pm to 9:00 pm',
+    where: 'Main Sanctuary, Elim Brockley',
+    details:
+      'School of the Spirit mid-week meeting. Come hungry for teaching, prayer, and refreshing in God’s presence.',
+    expect: 'A focused evening of worship and the Word. Ideal if you want to grow mid-week with the church family.',
   },
   {
+    id: 'academy',
     title: 'Academy Class (Zoom)',
     body: 'Fridays · 7:00 pm · Meeting ID 4539452193',
     img: 'gmaps-1.jpg',
-    href: '#visit',
+    when: 'Every Friday, 7:00 pm',
+    where: 'Online via Zoom',
+    details:
+      'Academy Bible Study for digging deeper into Scripture with the church family. Meeting ID 4539452193, passcode 24517.',
+    expect: 'Join from home with a Bible ready. Great for those who cannot attend in person that evening.',
   },
   {
+    id: 'morning-prayer',
     title: 'Morning Prayer',
     body: 'Saturdays · 9:00 am · Come and pray with us',
     img: 'gmaps-6.jpg',
-    href: '#visit',
+    when: 'Every Saturday, 9:00 am',
+    where: 'Elim Brockley, Foxberry Road',
+    details:
+      'Start the weekend seeking God together. A quiet, faith-filled time of prayer for the church, community, and personal needs.',
+    expect: 'Open to all. Stay afterwards if you can for fellowship before choir at 10:00 am.',
   },
   {
+    id: 'early-prayer',
     title: 'Early Morning Prayer',
     body: 'Tue to Fri · 6:00 to 7:00 am · Start the day with God',
     img: 'gmaps-hero.jpg',
-    href: '#visit',
+    when: 'Tuesday to Friday, 6:00 am to 7:00 am',
+    where: 'Elim Brockley, Foxberry Road',
+    details:
+      'Begin the day with God before work and school. A short, strong prayer meeting for anyone who wants to seek the Lord early.',
+    expect: 'Arrive a few minutes early. The meeting finishes by 7:00 am so you can continue your day.',
   },
 ]
 
@@ -93,6 +118,21 @@ const resources = [
   { label: 'elim uk', href: 'https://www.elim.org.uk/' },
   { label: 'call us', href: 'tel:+447764984907' },
 ]
+
+function eventCardSlide(item, b) {
+  return `
+    <div class="swiper-slide">
+      <article class="card">
+        <img src="${b}assets/${item.img}" alt="" loading="lazy" />
+        <div class="card-body">
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+          <button class="card-link" type="button" data-event-open="${item.id}">learn more</button>
+        </div>
+      </article>
+    </div>
+  `
+}
 
 function cardSlide(item, b) {
   return `
@@ -135,7 +175,7 @@ export function renderApp(root) {
           <a href="#top">Home</a>
           <a href="#about">About</a>
           <a href="#plan">I’m New</a>
-          <a href="#happenings">Events</a>
+          <a href="#events">Events</a>
           <a href="#start">Ministries</a>
           <a class="nav-cta" href="#plan">Plan a visit</a>
         </nav>
@@ -154,7 +194,7 @@ export function renderApp(root) {
             </p>
             <div class="hero-actions">
               <a class="btn btn-solid btn-lg" href="#plan">plan your visit</a>
-              <a class="btn btn-lg" href="#times">service times</a>
+              <a class="btn btn-lg" href="#events">events</a>
             </div>
             <p class="hero-meta">Sundays 11:00 am · 76 to 78 Foxberry Road, Brockley SE4 2SH</p>
           </div>
@@ -179,6 +219,33 @@ export function renderApp(root) {
               Photos:
               <a href="${MAPS_URL}" target="_blank" rel="noreferrer">Google Maps</a>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="events-section events-section--home" id="events">
+        <div class="wrap">
+          <div class="events-head reveal">
+            <div>
+              <h2 class="section-title">Events</h2>
+              <p class="section-lead">
+                Upcoming gatherings at Elim Brockley. Tap learn more for times, place, and what to expect.
+              </p>
+            </div>
+            <div class="events-actions">
+              <div class="carousel-nav is-light">
+                <button type="button" data-event-prev aria-label="Previous">‹</button>
+                <button type="button" data-event-next aria-label="Next">›</button>
+              </div>
+              <a class="btn" href="#visit">get directions</a>
+            </div>
+          </div>
+          <div class="card-carousel reveal">
+            <div class="swiper" data-event-swiper>
+              <div class="swiper-wrapper">
+                ${events.map((c) => eventCardSlide(c, b)).join('')}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -293,44 +360,16 @@ export function renderApp(root) {
         </svg>
       </div>
 
-      <section class="events-section" id="happenings">
+      <section class="start-section" id="ministries">
         <div class="wrap">
-          <div class="events-head reveal">
-            <div>
-              <h2 class="section-title">What’s happening</h2>
-              <p class="section-lead">
-                Mid-week meetings, prayer, Bible study and Sunday celebration. Stay connected with the family.
-              </p>
-            </div>
-            <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
-              <div class="carousel-nav is-light">
-                <button type="button" data-event-prev aria-label="Previous">‹</button>
-                <button type="button" data-event-next aria-label="Next">›</button>
-              </div>
-              <a class="btn" href="#plan">plan your visit</a>
-            </div>
-          </div>
-          <div class="card-carousel reveal">
-            <div class="swiper" data-event-swiper>
-              <div class="swiper-wrapper">
-                ${events.map((c) => cardSlide(c, b)).join('')}
-              </div>
-            </div>
-          </div>
-
+          <h2 class="section-title reveal">Start here</h2>
+          <p class="section-lead reveal">New to Elim Brockley? These are simple next steps to grow with us.</p>
           <div class="pill-row reveal" id="start">
             <a class="pill" href="#ministries">kids</a>
             <a class="pill" href="#ministries">youth</a>
             <a class="pill" href="#ministries">worship</a>
             <a class="pill" href="#visit">start here</a>
           </div>
-        </div>
-      </section>
-
-      <section class="start-section" id="ministries">
-        <div class="wrap">
-          <h2 class="section-title reveal">Start here</h2>
-          <p class="section-lead reveal">New to Elim Brockley? These are simple next steps to grow with us.</p>
           <div class="start-grid">
             <article class="start-card reveal">
               <h3>connect</h3>
@@ -345,7 +384,7 @@ export function renderApp(root) {
             <article class="start-card reveal">
               <h3>grow in the word</h3>
               <p>Search the Scriptures on Sundays, Academy Class on Fridays, and mid-week teaching to build a strong faith.</p>
-              <a class="btn" href="#happenings">see times</a>
+              <a class="btn" href="#events">see events</a>
             </article>
           </div>
         </div>
@@ -438,7 +477,7 @@ export function renderApp(root) {
           <h4>About</h4>
           <a href="#plan">Plan a visit</a>
           <a href="#ministries">Ministries</a>
-          <a href="#happenings">Events</a>
+          <a href="#events">Events</a>
         </div>
         <div>
           <h4>Connect</h4>
@@ -464,6 +503,30 @@ export function renderApp(root) {
         </span>
       </div>
     </footer>
+
+    <div class="event-modal" data-event-modal hidden>
+      <div class="event-modal-backdrop" data-event-close></div>
+      <div class="event-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+        <button class="event-modal-close" type="button" data-event-close aria-label="Close">×</button>
+        <div class="event-modal-media">
+          <img data-event-img alt="" />
+        </div>
+        <div class="event-modal-body">
+          <h3 id="event-modal-title" data-event-title></h3>
+          <p class="event-modal-summary" data-event-summary></p>
+          <div class="event-modal-meta">
+            <div><strong>When</strong><span data-event-when></span></div>
+            <div><strong>Where</strong><span data-event-where></span></div>
+          </div>
+          <p data-event-details></p>
+          <p data-event-expect></p>
+          <div class="event-modal-actions">
+            <a class="btn btn-solid" href="#visit">plan your visit</a>
+            <button class="btn" type="button" data-event-close>close</button>
+          </div>
+        </div>
+      </div>
+    </div>
   `
 
   bind(root)
@@ -525,6 +588,37 @@ function bind(root) {
   })
   root.querySelector('[data-event-prev]')?.addEventListener('click', () => eventSwiper.slidePrev())
   root.querySelector('[data-event-next]')?.addEventListener('click', () => eventSwiper.slideNext())
+
+  const modal = root.querySelector('[data-event-modal]')
+  const openEventModal = (id) => {
+    const event = events.find((e) => e.id === id)
+    if (!event || !modal) return
+    modal.querySelector('[data-event-title]').textContent = event.title
+    modal.querySelector('[data-event-summary]').textContent = event.body
+    modal.querySelector('[data-event-when]').textContent = event.when
+    modal.querySelector('[data-event-where]').textContent = event.where
+    modal.querySelector('[data-event-details]').textContent = event.details
+    modal.querySelector('[data-event-expect]').textContent = event.expect
+    const img = modal.querySelector('[data-event-img]')
+    img.src = `${base()}assets/${event.img}`
+    img.alt = event.title
+    modal.hidden = false
+    document.body.classList.add('modal-open')
+  }
+  const closeEventModal = () => {
+    if (!modal) return
+    modal.hidden = true
+    document.body.classList.remove('modal-open')
+  }
+  root.querySelectorAll('[data-event-open]').forEach((btn) => {
+    btn.addEventListener('click', () => openEventModal(btn.getAttribute('data-event-open')))
+  })
+  root.querySelectorAll('[data-event-close]').forEach((el) => {
+    el.addEventListener('click', closeEventModal)
+  })
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeEventModal()
+  })
 
   void heroSwiper
 
